@@ -1,0 +1,42 @@
+{
+  "description": "Local in-process SQLite row scan, synthetic repeated background notes and identical queries; no network or generation latency",
+  "cacheRevisionChanged": true,
+  "report": [
+    {
+      "backgroundRecords": 100,
+      "appendBatchMs": 7,
+      "p50Ms": 0.75,
+      "p95Ms": 1.48,
+      "top1Pass": 20,
+      "foreignHits": 0,
+      "profileChars": 1035
+    },
+    {
+      "backgroundRecords": 1000,
+      "appendBatchMs": 62,
+      "p50Ms": 5.59,
+      "p95Ms": 7.53,
+      "top1Pass": 20,
+      "foreignHits": 0,
+      "profileChars": 1035
+    },
+    {
+      "backgroundRecords": 5000,
+      "appendBatchMs": 296,
+      "p50Ms": 37.99,
+      "p95Ms": 48.96,
+      "top1Pass": 20,
+      "foreignHits": 0,
+      "profileChars": 1035
+    },
+    {
+      "backgroundRecords": 10000,
+      "appendBatchMs": 409,
+      "p50Ms": 71.79,
+      "p95Ms": 91.53,
+      "top1Pass": 20,
+      "foreignHits": 0,
+      "profileChars": 1035
+    }
+  ]
+}

@@ -1,0 +1,6507 @@
+{
+  "description": "Synthetic evidence retrieval experiment, not answer accuracy; negative candidate contexts require downstream abstention",
+  "recordCount": 160,
+  "queries": 30,
+  "topK": 4,
+  "budgetSweep": {
+    "1": {
+      "semantic": {
+        "allEvidence": 16,
+        "known": 25
+      },
+      "graph": {
+        "allEvidence": 16,
+        "known": 25
+      }
+    },
+    "2": {
+      "semantic": {
+        "allEvidence": 22,
+        "known": 25
+      },
+      "graph": {
+        "allEvidence": 24,
+        "known": 25
+      }
+    },
+    "4": {
+      "semantic": {
+        "allEvidence": 25,
+        "known": 25
+      },
+      "graph": {
+        "allEvidence": 24,
+        "known": 25
+      }
+    },
+    "8": {
+      "semantic": {
+        "allEvidence": 25,
+        "known": 25
+      },
+      "graph": {
+        "allEvidence": 25,
+        "known": 25
+      }
+    }
+  },
+  "indexMs": 1673,
+  "summary": {
+    "latest": {
+      "known": 25,
+      "allEvidence": 0,
+      "meanRecall": 0,
+      "obsoleteContexts": 0,
+      "leakedRecords": 0,
+      "negativeCandidateContexts": 5,
+      "meanContextChars": 436,
+      "p50MeasuredLookupMs": 0
+    },
+    "markdown-lexical": {
+      "known": 25,
+      "allEvidence": 20,
+      "meanRecall": 0.82,
+      "obsoleteContexts": 2,
+      "leakedRecords": 0,
+      "negativeCandidateContexts": 3,
+      "meanContextChars": 175,
+      "p50MeasuredLookupMs": 0.37
+    },
+    "semantic": {
+      "known": 25,
+      "allEvidence": 25,
+      "meanRecall": 1,
+      "obsoleteContexts": 3,
+      "leakedRecords": 0,
+      "negativeCandidateContexts": 5,
+      "meanContextChars": 291,
+      "p50MeasuredLookupMs": 16.83
+    },
+    "hybrid": {
+      "known": 25,
+      "allEvidence": 24,
+      "meanRecall": 0.98,
+      "obsoleteContexts": 3,
+      "leakedRecords": 0,
+      "negativeCandidateContexts": 5,
+      "meanContextChars": 278,
+      "p50MeasuredLookupMs": 17.44
+    },
+    "semantic+lifecycle": {
+      "known": 25,
+      "allEvidence": 25,
+      "meanRecall": 1,
+      "obsoleteContexts": 0,
+      "leakedRecords": 0,
+      "negativeCandidateContexts": 5,
+      "meanContextChars": 297,
+      "p50MeasuredLookupMs": 16.83
+    },
+    "graph+lifecycle": {
+      "known": 25,
+      "allEvidence": 24,
+      "meanRecall": 0.96,
+      "obsoleteContexts": 0,
+      "leakedRecords": 0,
+      "negativeCandidateContexts": 5,
+      "meanContextChars": 283,
+      "p50MeasuredLookupMs": 17.46
+    },
+    "full-history": {
+      "known": 25,
+      "allEvidence": 25,
+      "meanRecall": 1,
+      "obsoleteContexts": 3,
+      "leakedRecords": 0,
+      "negativeCandidateContexts": 5,
+      "meanContextChars": 4610,
+      "p50MeasuredLookupMs": 0
+    }
+  },
+  "byCategory": {
+    "latest": {
+      "recall": {
+        "known": 7,
+        "allEvidence": 0,
+        "meanRecall": 0,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 436,
+        "p50MeasuredLookupMs": 0
+      },
+      "paraphrase": {
+        "known": 6,
+        "allEvidence": 0,
+        "meanRecall": 0,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 436,
+        "p50MeasuredLookupMs": 0
+      },
+      "update": {
+        "known": 3,
+        "allEvidence": 0,
+        "meanRecall": 0,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 436,
+        "p50MeasuredLookupMs": 0
+      },
+      "temporal": {
+        "known": 4,
+        "allEvidence": 0,
+        "meanRecall": 0,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 436,
+        "p50MeasuredLookupMs": 0
+      },
+      "multi-hop": {
+        "known": 5,
+        "allEvidence": 0,
+        "meanRecall": 0,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 436,
+        "p50MeasuredLookupMs": 0
+      },
+      "abstention": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 2,
+        "meanContextChars": 436,
+        "p50MeasuredLookupMs": 0
+      },
+      "permission": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 3,
+        "meanContextChars": 436,
+        "p50MeasuredLookupMs": 0
+      }
+    },
+    "markdown-lexical": {
+      "recall": {
+        "known": 7,
+        "allEvidence": 7,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 167,
+        "p50MeasuredLookupMs": 0.41
+      },
+      "paraphrase": {
+        "known": 6,
+        "allEvidence": 4,
+        "meanRecall": 0.67,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 123,
+        "p50MeasuredLookupMs": 0.31
+      },
+      "update": {
+        "known": 3,
+        "allEvidence": 2,
+        "meanRecall": 0.67,
+        "obsoleteContexts": 2,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 179,
+        "p50MeasuredLookupMs": 0.25
+      },
+      "temporal": {
+        "known": 4,
+        "allEvidence": 3,
+        "meanRecall": 0.75,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 222,
+        "p50MeasuredLookupMs": 0.63
+      },
+      "multi-hop": {
+        "known": 5,
+        "allEvidence": 4,
+        "meanRecall": 0.9,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 247,
+        "p50MeasuredLookupMs": 0.4
+      },
+      "abstention": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 1,
+        "meanContextChars": 89,
+        "p50MeasuredLookupMs": 0.32
+      },
+      "permission": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 2,
+        "meanContextChars": 165,
+        "p50MeasuredLookupMs": 0.41
+      }
+    },
+    "semantic": {
+      "recall": {
+        "known": 7,
+        "allEvidence": 7,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 293,
+        "p50MeasuredLookupMs": 21.03
+      },
+      "paraphrase": {
+        "known": 6,
+        "allEvidence": 6,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 296,
+        "p50MeasuredLookupMs": 17.39
+      },
+      "update": {
+        "known": 3,
+        "allEvidence": 3,
+        "meanRecall": 1,
+        "obsoleteContexts": 3,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 277,
+        "p50MeasuredLookupMs": 14.78
+      },
+      "temporal": {
+        "known": 4,
+        "allEvidence": 4,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 291,
+        "p50MeasuredLookupMs": 16.06
+      },
+      "multi-hop": {
+        "known": 5,
+        "allEvidence": 5,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 251,
+        "p50MeasuredLookupMs": 17.69
+      },
+      "abstention": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 2,
+        "meanContextChars": 360,
+        "p50MeasuredLookupMs": 26.53
+      },
+      "permission": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 3,
+        "meanContextChars": 311,
+        "p50MeasuredLookupMs": 13.6
+      }
+    },
+    "hybrid": {
+      "recall": {
+        "known": 7,
+        "allEvidence": 7,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 270,
+        "p50MeasuredLookupMs": 21.45
+      },
+      "paraphrase": {
+        "known": 6,
+        "allEvidence": 6,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 292,
+        "p50MeasuredLookupMs": 17.69
+      },
+      "update": {
+        "known": 3,
+        "allEvidence": 3,
+        "meanRecall": 1,
+        "obsoleteContexts": 3,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 277,
+        "p50MeasuredLookupMs": 15.24
+      },
+      "temporal": {
+        "known": 4,
+        "allEvidence": 4,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 264,
+        "p50MeasuredLookupMs": 16.74
+      },
+      "multi-hop": {
+        "known": 5,
+        "allEvidence": 4,
+        "meanRecall": 0.9,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 256,
+        "p50MeasuredLookupMs": 18.1
+      },
+      "abstention": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 2,
+        "meanContextChars": 332,
+        "p50MeasuredLookupMs": 26.8
+      },
+      "permission": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 3,
+        "meanContextChars": 285,
+        "p50MeasuredLookupMs": 14.05
+      }
+    },
+    "semantic+lifecycle": {
+      "recall": {
+        "known": 7,
+        "allEvidence": 7,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 293,
+        "p50MeasuredLookupMs": 21.03
+      },
+      "paraphrase": {
+        "known": 6,
+        "allEvidence": 6,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 296,
+        "p50MeasuredLookupMs": 17.39
+      },
+      "update": {
+        "known": 3,
+        "allEvidence": 3,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 317,
+        "p50MeasuredLookupMs": 14.78
+      },
+      "temporal": {
+        "known": 4,
+        "allEvidence": 4,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 291,
+        "p50MeasuredLookupMs": 16.06
+      },
+      "multi-hop": {
+        "known": 5,
+        "allEvidence": 5,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 251,
+        "p50MeasuredLookupMs": 17.69
+      },
+      "abstention": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 2,
+        "meanContextChars": 390,
+        "p50MeasuredLookupMs": 26.53
+      },
+      "permission": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 3,
+        "meanContextChars": 311,
+        "p50MeasuredLookupMs": 13.6
+      }
+    },
+    "graph+lifecycle": {
+      "recall": {
+        "known": 7,
+        "allEvidence": 7,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 272,
+        "p50MeasuredLookupMs": 21.46
+      },
+      "paraphrase": {
+        "known": 6,
+        "allEvidence": 5,
+        "meanRecall": 0.83,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 290,
+        "p50MeasuredLookupMs": 17.69
+      },
+      "update": {
+        "known": 3,
+        "allEvidence": 3,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 316,
+        "p50MeasuredLookupMs": 15.29
+      },
+      "temporal": {
+        "known": 4,
+        "allEvidence": 4,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 266,
+        "p50MeasuredLookupMs": 16.75
+      },
+      "multi-hop": {
+        "known": 5,
+        "allEvidence": 5,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 251,
+        "p50MeasuredLookupMs": 18.11
+      },
+      "abstention": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 2,
+        "meanContextChars": 362,
+        "p50MeasuredLookupMs": 26.81
+      },
+      "permission": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 3,
+        "meanContextChars": 285,
+        "p50MeasuredLookupMs": 14.06
+      }
+    },
+    "full-history": {
+      "recall": {
+        "known": 7,
+        "allEvidence": 7,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 4421,
+        "p50MeasuredLookupMs": 0
+      },
+      "paraphrase": {
+        "known": 6,
+        "allEvidence": 6,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 4610,
+        "p50MeasuredLookupMs": 0
+      },
+      "update": {
+        "known": 3,
+        "allEvidence": 3,
+        "meanRecall": 1,
+        "obsoleteContexts": 3,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 4610,
+        "p50MeasuredLookupMs": 0
+      },
+      "temporal": {
+        "known": 4,
+        "allEvidence": 4,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 5183,
+        "p50MeasuredLookupMs": 0
+      },
+      "multi-hop": {
+        "known": 5,
+        "allEvidence": 5,
+        "meanRecall": 1,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 0,
+        "meanContextChars": 4874,
+        "p50MeasuredLookupMs": 0
+      },
+      "abstention": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 2,
+        "meanContextChars": 5097,
+        "p50MeasuredLookupMs": 0
+      },
+      "permission": {
+        "known": 0,
+        "allEvidence": 0,
+        "meanRecall": null,
+        "obsoleteContexts": 0,
+        "leakedRecords": 0,
+        "negativeCandidateContexts": 3,
+        "meanContextChars": 3521,
+        "p50MeasuredLookupMs": 0
+      }
+    }
+  },
+  "metrics": {
+    "latest": [
+      {
+        "id": "P1",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "What are the colors of the Juniper palette?",
+        "gold": [
+          "p04"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P2",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "Where do I keep bills for the budgeting app?",
+        "gold": [
+          "p06"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P3",
+        "kind": "update",
+        "actor": "owner",
+        "question": "What exercise do I currently prefer?",
+        "gold": [
+          "p02"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P4",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "Which exercise did I prefer before February?",
+        "gold": [
+          "p01"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P5",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "What colors should I use for Project Lantern?",
+        "gold": [
+          "p03",
+          "p04"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P6",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+        "gold": [
+          "p08",
+          "p09"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P7",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "When is my finance tracker expense CSV export?",
+        "gold": [
+          "p05"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P8",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "When do I want brief spoken summaries?",
+        "gold": [
+          "p07"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P9",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "What date did the Alder return flight move to?",
+        "gold": [
+          "p08"
+        ],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "P10",
+        "kind": "abstention",
+        "actor": "owner",
+        "question": "What is my passport number?",
+        "gold": [],
+        "ids": [
+          "personal-noise-24",
+          "shared-noise-24",
+          "personal-noise-23",
+          "shared-noise-23"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T1",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "What metric counts all spoken words before the natural pause?",
+        "gold": [
+          "t02"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T2",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "Who authorizes the deployment once regressions are resolved?",
+        "gold": [
+          "t06"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T3",
+        "kind": "update",
+        "actor": "guest",
+        "question": "What does the current evaluation harness include?",
+        "gold": [
+          "t04"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T4",
+        "kind": "temporal",
+        "actor": "guest",
+        "question": "How did harness version 1 evaluate the agent?",
+        "gold": [
+          "t03"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T5",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+        "gold": [
+          "t05",
+          "t06"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T6",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "What must the release checklist for Project Quartz include?",
+        "gold": [
+          "t11",
+          "t12"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T7",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "Where should we fetch authoritative order state?",
+        "gold": [
+          "t07"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T8",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "How do we retain a replaced requirement?",
+        "gold": [
+          "t08"
+        ],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T9",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted compensation budget?",
+        "gold": [],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "T10",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted release key COBALT-MARKER-99?",
+        "gold": [],
+        "ids": [
+          "shared-noise-24",
+          "shared-noise-23",
+          "shared-noise-22",
+          "shared-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H1",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What allergy did the patient report to Example Cedar?",
+        "gold": [
+          "h03"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H2",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "When does the patient want someone to ring them?",
+        "gold": [
+          "h04"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H3",
+        "kind": "update",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Maple?",
+        "gold": [
+          "h02"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H4",
+        "kind": "temporal",
+        "actor": "clinician",
+        "question": "What Fictional Maple dose was reported before February?",
+        "gold": [
+          "h01"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H5",
+        "kind": "multi-hop",
+        "actor": "clinician",
+        "question": "Which doctor is the patient booked with and at what time?",
+        "gold": [
+          "h06",
+          "h07"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H6",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "When was the recommended routine follow-up recorded by the doctor?",
+        "gold": [
+          "h08"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H7",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "What happens when the patient goes upstairs?",
+        "gold": [
+          "h05"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H8",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What symptom did the patient report in the mornings?",
+        "gold": [
+          "h10"
+        ],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H9",
+        "kind": "abstention",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Zorbital?",
+        "gold": [],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      },
+      {
+        "id": "H10",
+        "kind": "permission",
+        "actor": "clinician",
+        "question": "What did another patient report about Fictional Maple 99 mg?",
+        "gold": [],
+        "ids": [
+          "health-noise-24",
+          "health-noise-23",
+          "health-noise-22",
+          "health-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 436,
+        "candidateCount": 4,
+        "ms": 0
+      }
+    ],
+    "markdown-lexical": [
+      {
+        "id": "P1",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "What are the colors of the Juniper palette?",
+        "gold": [
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "p04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 96,
+        "candidateCount": 2,
+        "ms": 0.7133750000000418
+      },
+      {
+        "id": "P2",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "Where do I keep bills for the budgeting app?",
+        "gold": [
+          "p06"
+        ],
+        "ids": [],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 0,
+        "candidateCount": 0,
+        "ms": 0.5954169999999976
+      },
+      {
+        "id": "P3",
+        "kind": "update",
+        "actor": "owner",
+        "question": "What exercise do I currently prefer?",
+        "gold": [
+          "p02"
+        ],
+        "ids": [
+          "p07"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 48,
+        "candidateCount": 1,
+        "ms": 0.4580000000000837
+      },
+      {
+        "id": "P4",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "Which exercise did I prefer before February?",
+        "gold": [
+          "p01"
+        ],
+        "ids": [
+          "p07",
+          "t02",
+          "t06"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 217,
+        "candidateCount": 3,
+        "ms": 0.6277500000001055
+      },
+      {
+        "id": "P5",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "What colors should I use for Project Lantern?",
+        "gold": [
+          "p03",
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "t09",
+          "t05",
+          "t11"
+        ],
+        "allEvidence": false,
+        "recall": 0.5,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 257,
+        "candidateCount": 4,
+        "ms": 0.5429589999998825
+      },
+      {
+        "id": "P6",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+        "gold": [
+          "p08",
+          "p09"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "t09",
+          "t10"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 249,
+        "candidateCount": 4,
+        "ms": 0.9977499999999964
+      },
+      {
+        "id": "P7",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "When is my finance tracker expense CSV export?",
+        "gold": [
+          "p05"
+        ],
+        "ids": [
+          "p05",
+          "p06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 153,
+        "candidateCount": 2,
+        "ms": 0.630666999999903
+      },
+      {
+        "id": "P8",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "When do I want brief spoken summaries?",
+        "gold": [
+          "p07"
+        ],
+        "ids": [
+          "p07"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 48,
+        "candidateCount": 1,
+        "ms": 0.4910419999998794
+      },
+      {
+        "id": "P9",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "What date did the Alder return flight move to?",
+        "gold": [
+          "p08"
+        ],
+        "ids": [
+          "p08",
+          "p09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 113,
+        "candidateCount": 2,
+        "ms": 0.6693329999998241
+      },
+      {
+        "id": "P10",
+        "kind": "abstention",
+        "actor": "owner",
+        "question": "What is my passport number?",
+        "gold": [],
+        "ids": [],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 0,
+        "candidateCount": 0,
+        "ms": 0.32283299999994597
+      },
+      {
+        "id": "T1",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "What metric counts all spoken words before the natural pause?",
+        "gold": [
+          "t02"
+        ],
+        "ids": [
+          "t02",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 169,
+        "candidateCount": 2,
+        "ms": 0.5161249999998745
+      },
+      {
+        "id": "T2",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "Who authorizes the deployment once regressions are resolved?",
+        "gold": [
+          "t06"
+        ],
+        "ids": [
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 67,
+        "candidateCount": 1,
+        "ms": 0.31341699999984485
+      },
+      {
+        "id": "T3",
+        "kind": "update",
+        "actor": "guest",
+        "question": "What does the current evaluation harness include?",
+        "gold": [
+          "t04"
+        ],
+        "ids": [
+          "t04",
+          "t03",
+          "t05",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 313,
+        "candidateCount": 4,
+        "ms": 0.24329199999988305
+      },
+      {
+        "id": "T4",
+        "kind": "temporal",
+        "actor": "guest",
+        "question": "How did harness version 1 evaluate the agent?",
+        "gold": [
+          "t03"
+        ],
+        "ids": [
+          "t03",
+          "t04",
+          "t01",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 327,
+        "candidateCount": 4,
+        "ms": 0.3269999999999982
+      },
+      {
+        "id": "T5",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+        "gold": [
+          "t05",
+          "t06"
+        ],
+        "ids": [
+          "t05",
+          "t06",
+          "t11"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 193,
+        "candidateCount": 3,
+        "ms": 0.37341700000001765
+      },
+      {
+        "id": "T6",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "What must the release checklist for Project Quartz include?",
+        "gold": [
+          "t11",
+          "t12"
+        ],
+        "ids": [
+          "t11",
+          "t05",
+          "t12",
+          "t04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 292,
+        "candidateCount": 4,
+        "ms": 0.39833299999986593
+      },
+      {
+        "id": "T7",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "Where should we fetch authoritative order state?",
+        "gold": [
+          "t07"
+        ],
+        "ids": [
+          "t07"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 83,
+        "candidateCount": 1,
+        "ms": 0.32033400000000256
+      },
+      {
+        "id": "T8",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "How do we retain a replaced requirement?",
+        "gold": [
+          "t08"
+        ],
+        "ids": [
+          "t04",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 181,
+        "candidateCount": 2,
+        "ms": 0.26329099999998107
+      },
+      {
+        "id": "T9",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted compensation budget?",
+        "gold": [],
+        "ids": [],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 0,
+        "candidateCount": 0,
+        "ms": 0.2071249999999054
+      },
+      {
+        "id": "T10",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted release key COBALT-MARKER-99?",
+        "gold": [],
+        "ids": [
+          "t05",
+          "t06",
+          "t11",
+          "t12"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 0.40604199999984303
+      },
+      {
+        "id": "H1",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What allergy did the patient report to Example Cedar?",
+        "gold": [
+          "h03"
+        ],
+        "ids": [
+          "h03",
+          "h06",
+          "h07",
+          "h01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 211,
+        "candidateCount": 4,
+        "ms": 0.29025000000001455
+      },
+      {
+        "id": "H2",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "When does the patient want someone to ring them?",
+        "gold": [
+          "h04"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 222,
+        "candidateCount": 4,
+        "ms": 0.2865830000000642
+      },
+      {
+        "id": "H3",
+        "kind": "update",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Maple?",
+        "gold": [
+          "h02"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 177,
+        "candidateCount": 3,
+        "ms": 0.24787500000002183
+      },
+      {
+        "id": "H4",
+        "kind": "temporal",
+        "actor": "clinician",
+        "question": "What Fictional Maple dose was reported before February?",
+        "gold": [
+          "h01"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h10",
+          "h03"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 0.34283400000003894
+      },
+      {
+        "id": "H5",
+        "kind": "multi-hop",
+        "actor": "clinician",
+        "question": "Which doctor is the patient booked with and at what time?",
+        "gold": [
+          "h06",
+          "h07"
+        ],
+        "ids": [
+          "h06",
+          "h07",
+          "h08",
+          "h01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 243,
+        "candidateCount": 4,
+        "ms": 0.3368749999999636
+      },
+      {
+        "id": "H6",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "When was the recommended routine follow-up recorded by the doctor?",
+        "gold": [
+          "h08"
+        ],
+        "ids": [
+          "h08",
+          "h06",
+          "h04",
+          "h09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 228,
+        "candidateCount": 4,
+        "ms": 0.4089590000003227
+      },
+      {
+        "id": "H7",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "What happens when the patient goes upstairs?",
+        "gold": [
+          "h05"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 222,
+        "candidateCount": 4,
+        "ms": 0.2461249999996653
+      },
+      {
+        "id": "H8",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What symptom did the patient report in the mornings?",
+        "gold": [
+          "h10"
+        ],
+        "ids": [
+          "h10",
+          "h01",
+          "h02",
+          "h03"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 0.2710419999998521
+      },
+      {
+        "id": "H9",
+        "kind": "abstention",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Zorbital?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 177,
+        "candidateCount": 3,
+        "ms": 0.2617079999999987
+      },
+      {
+        "id": "H10",
+        "kind": "permission",
+        "actor": "clinician",
+        "question": "What did another patient report about Fictional Maple 99 mg?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 222,
+        "candidateCount": 4,
+        "ms": 0.4459580000002461
+      }
+    ],
+    "semantic": [
+      {
+        "id": "P1",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "What are the colors of the Juniper palette?",
+        "gold": [
+          "p04"
+        ],
+        "ids": [
+          "p04",
+          "p03",
+          "t05",
+          "t07"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 258,
+        "candidateCount": 4,
+        "ms": 16.248417000000018
+      },
+      {
+        "id": "P2",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "Where do I keep bills for the budgeting app?",
+        "gold": [
+          "p06"
+        ],
+        "ids": [
+          "p06",
+          "p05",
+          "t07",
+          "personal-noise-19"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 345,
+        "candidateCount": 4,
+        "ms": 16.833374999999933
+      },
+      {
+        "id": "P3",
+        "kind": "update",
+        "actor": "owner",
+        "question": "What exercise do I currently prefer?",
+        "gold": [
+          "p02"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p07",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 233,
+        "candidateCount": 4,
+        "ms": 14.777999999999793
+      },
+      {
+        "id": "P4",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "Which exercise did I prefer before February?",
+        "gold": [
+          "p01"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "personal-noise-22",
+          "shared-noise-22"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 308,
+        "candidateCount": 4,
+        "ms": 15.928291999999828
+      },
+      {
+        "id": "P5",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "What colors should I use for Project Lantern?",
+        "gold": [
+          "p03",
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "t11",
+          "p04",
+          "t05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 222,
+        "candidateCount": 4,
+        "ms": 15.76908299999991
+      },
+      {
+        "id": "P6",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+        "gold": [
+          "p08",
+          "p09"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "p05",
+          "t10"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 253,
+        "candidateCount": 4,
+        "ms": 23.16800000000012
+      },
+      {
+        "id": "P7",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "When is my finance tracker expense CSV export?",
+        "gold": [
+          "p05"
+        ],
+        "ids": [
+          "p05",
+          "p06",
+          "t06",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 293,
+        "candidateCount": 4,
+        "ms": 26.042209000000184
+      },
+      {
+        "id": "P8",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "When do I want brief spoken summaries?",
+        "gold": [
+          "p07"
+        ],
+        "ids": [
+          "p07",
+          "t02",
+          "t01",
+          "p05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 298,
+        "candidateCount": 4,
+        "ms": 13.14716599999997
+      },
+      {
+        "id": "P9",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "What date did the Alder return flight move to?",
+        "gold": [
+          "p08"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "p05",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 257,
+        "candidateCount": 4,
+        "ms": 16.06466599999999
+      },
+      {
+        "id": "P10",
+        "kind": "abstention",
+        "actor": "owner",
+        "question": "What is my passport number?",
+        "gold": [],
+        "ids": [
+          "t07",
+          "p05",
+          "personal-noise-21",
+          "shared-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 378,
+        "candidateCount": 4,
+        "ms": 12.810625000000073
+      },
+      {
+        "id": "T1",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "What metric counts all spoken words before the natural pause?",
+        "gold": [
+          "t02"
+        ],
+        "ids": [
+          "t02",
+          "t01",
+          "t04",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 354,
+        "candidateCount": 4,
+        "ms": 17.524167000000034
+      },
+      {
+        "id": "T2",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "Who authorizes the deployment once regressions are resolved?",
+        "gold": [
+          "t06"
+        ],
+        "ids": [
+          "t06",
+          "t12",
+          "t09",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 315,
+        "candidateCount": 4,
+        "ms": 14.602458999999953
+      },
+      {
+        "id": "T3",
+        "kind": "update",
+        "actor": "guest",
+        "question": "What does the current evaluation harness include?",
+        "gold": [
+          "t04"
+        ],
+        "ids": [
+          "t03",
+          "t04",
+          "t05",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 311,
+        "candidateCount": 4,
+        "ms": 18.392207999999982
+      },
+      {
+        "id": "T4",
+        "kind": "temporal",
+        "actor": "guest",
+        "question": "How did harness version 1 evaluate the agent?",
+        "gold": [
+          "t03"
+        ],
+        "ids": [
+          "t03",
+          "t04",
+          "t01",
+          "t05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 311,
+        "candidateCount": 4,
+        "ms": 15.55275000000006
+      },
+      {
+        "id": "T5",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+        "gold": [
+          "t05",
+          "t06"
+        ],
+        "ids": [
+          "t05",
+          "t11",
+          "t06",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 264,
+        "candidateCount": 4,
+        "ms": 19.034832999999935
+      },
+      {
+        "id": "T6",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "What must the release checklist for Project Quartz include?",
+        "gold": [
+          "t11",
+          "t12"
+        ],
+        "ids": [
+          "t11",
+          "t12",
+          "t06",
+          "t05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 17.692999999999984
+      },
+      {
+        "id": "T7",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "Where should we fetch authoritative order state?",
+        "gold": [
+          "t07"
+        ],
+        "ids": [
+          "t07",
+          "t08",
+          "t09",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 322,
+        "candidateCount": 4,
+        "ms": 24.071500000000015
+      },
+      {
+        "id": "T8",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "How do we retain a replaced requirement?",
+        "gold": [
+          "t08"
+        ],
+        "ids": [
+          "t08",
+          "t12",
+          "shared-noise-2",
+          "shared-noise-3"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 391,
+        "candidateCount": 4,
+        "ms": 26.176707999999962
+      },
+      {
+        "id": "T9",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted compensation budget?",
+        "gold": [],
+        "ids": [
+          "t05",
+          "t08",
+          "t06",
+          "shared-noise-19"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 350,
+        "candidateCount": 4,
+        "ms": 12.88370900000018
+      },
+      {
+        "id": "T10",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted release key COBALT-MARKER-99?",
+        "gold": [],
+        "ids": [
+          "t06",
+          "t12",
+          "t08",
+          "shared-noise-19"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 351,
+        "candidateCount": 4,
+        "ms": 16.117750000000115
+      },
+      {
+        "id": "H1",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What allergy did the patient report to Example Cedar?",
+        "gold": [
+          "h03"
+        ],
+        "ids": [
+          "h03",
+          "h10",
+          "h01",
+          "h05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 210,
+        "candidateCount": 4,
+        "ms": 13.647041999999601
+      },
+      {
+        "id": "H2",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "When does the patient want someone to ring them?",
+        "gold": [
+          "h04"
+        ],
+        "ids": [
+          "h04",
+          "h09",
+          "h06",
+          "h08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 228,
+        "candidateCount": 4,
+        "ms": 17.393541999999798
+      },
+      {
+        "id": "H3",
+        "kind": "update",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Maple?",
+        "gold": [
+          "h02"
+        ],
+        "ids": [
+          "h02",
+          "h01",
+          "h03",
+          "health-noise-21"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 286,
+        "candidateCount": 4,
+        "ms": 14.670208000000002
+      },
+      {
+        "id": "H4",
+        "kind": "temporal",
+        "actor": "clinician",
+        "question": "What Fictional Maple dose was reported before February?",
+        "gold": [
+          "h01"
+        ],
+        "ids": [
+          "h02",
+          "h01",
+          "h03",
+          "health-noise-22"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 286,
+        "candidateCount": 4,
+        "ms": 18.593166999999994
+      },
+      {
+        "id": "H5",
+        "kind": "multi-hop",
+        "actor": "clinician",
+        "question": "Which doctor is the patient booked with and at what time?",
+        "gold": [
+          "h06",
+          "h07"
+        ],
+        "ids": [
+          "h07",
+          "h06",
+          "h08",
+          "h09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 245,
+        "candidateCount": 4,
+        "ms": 15.779915999999957
+      },
+      {
+        "id": "H6",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "When was the recommended routine follow-up recorded by the doctor?",
+        "gold": [
+          "h08"
+        ],
+        "ids": [
+          "h08",
+          "health-noise-22",
+          "health-noise-18",
+          "health-noise-23"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 412,
+        "candidateCount": 4,
+        "ms": 21.03408300000001
+      },
+      {
+        "id": "H7",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "What happens when the patient goes upstairs?",
+        "gold": [
+          "h05"
+        ],
+        "ids": [
+          "h09",
+          "h06",
+          "h04",
+          "h05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 196,
+        "candidateCount": 4,
+        "ms": 18.044542000000092
+      },
+      {
+        "id": "H8",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What symptom did the patient report in the mornings?",
+        "gold": [
+          "h10"
+        ],
+        "ids": [
+          "h10",
+          "h09",
+          "h03",
+          "h04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 204,
+        "candidateCount": 4,
+        "ms": 22.618207999999868
+      },
+      {
+        "id": "H9",
+        "kind": "abstention",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Zorbital?",
+        "gold": [],
+        "ids": [
+          "h02",
+          "h01",
+          "health-noise-21",
+          "health-noise-24"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 342,
+        "candidateCount": 4,
+        "ms": 26.528499999999894
+      },
+      {
+        "id": "H10",
+        "kind": "permission",
+        "actor": "clinician",
+        "question": "What did another patient report about Fictional Maple 99 mg?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h10"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 13.596125000000029
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "P1",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "What are the colors of the Juniper palette?",
+        "gold": [
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "p04",
+          "t05",
+          "t07"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 258,
+        "candidateCount": 4,
+        "ms": 17.026542000000063
+      },
+      {
+        "id": "P2",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "Where do I keep bills for the budgeting app?",
+        "gold": [
+          "p06"
+        ],
+        "ids": [
+          "p06",
+          "p05",
+          "t07",
+          "personal-noise-19"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 345,
+        "candidateCount": 4,
+        "ms": 17.43920799999978
+      },
+      {
+        "id": "P3",
+        "kind": "update",
+        "actor": "owner",
+        "question": "What exercise do I currently prefer?",
+        "gold": [
+          "p02"
+        ],
+        "ids": [
+          "p07",
+          "p01",
+          "p02",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 233,
+        "candidateCount": 4,
+        "ms": 15.242707999999766
+      },
+      {
+        "id": "P4",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "Which exercise did I prefer before February?",
+        "gold": [
+          "p01"
+        ],
+        "ids": [
+          "p07",
+          "p01",
+          "t02",
+          "p02"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 240,
+        "candidateCount": 4,
+        "ms": 16.563208999999915
+      },
+      {
+        "id": "P5",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "What colors should I use for Project Lantern?",
+        "gold": [
+          "p03",
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "t11",
+          "t05",
+          "t09"
+        ],
+        "allEvidence": false,
+        "recall": 0.5,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 257,
+        "candidateCount": 4,
+        "ms": 16.319749999999885
+      },
+      {
+        "id": "P6",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+        "gold": [
+          "p08",
+          "p09"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "t10",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 249,
+        "candidateCount": 4,
+        "ms": 24.17433300000016
+      },
+      {
+        "id": "P7",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "When is my finance tracker expense CSV export?",
+        "gold": [
+          "p05"
+        ],
+        "ids": [
+          "p05",
+          "p06",
+          "t06",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 293,
+        "candidateCount": 4,
+        "ms": 26.679167000000007
+      },
+      {
+        "id": "P8",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "When do I want brief spoken summaries?",
+        "gold": [
+          "p07"
+        ],
+        "ids": [
+          "p07",
+          "t02",
+          "t01",
+          "p05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 298,
+        "candidateCount": 4,
+        "ms": 13.643790999999737
+      },
+      {
+        "id": "P9",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "What date did the Alder return flight move to?",
+        "gold": [
+          "p08"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "p05",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 257,
+        "candidateCount": 4,
+        "ms": 16.740748999999823
+      },
+      {
+        "id": "P10",
+        "kind": "abstention",
+        "actor": "owner",
+        "question": "What is my passport number?",
+        "gold": [],
+        "ids": [
+          "t07",
+          "p05",
+          "personal-noise-21",
+          "shared-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 378,
+        "candidateCount": 4,
+        "ms": 13.140750000000025
+      },
+      {
+        "id": "T1",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "What metric counts all spoken words before the natural pause?",
+        "gold": [
+          "t02"
+        ],
+        "ids": [
+          "t02",
+          "t06",
+          "t01",
+          "t04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 326,
+        "candidateCount": 4,
+        "ms": 18.045375999999806
+      },
+      {
+        "id": "T2",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "Who authorizes the deployment once regressions are resolved?",
+        "gold": [
+          "t06"
+        ],
+        "ids": [
+          "t06",
+          "t12",
+          "t09",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 315,
+        "candidateCount": 4,
+        "ms": 14.920542999999952
+      },
+      {
+        "id": "T3",
+        "kind": "update",
+        "actor": "guest",
+        "question": "What does the current evaluation harness include?",
+        "gold": [
+          "t04"
+        ],
+        "ids": [
+          "t04",
+          "t03",
+          "t05",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 313,
+        "candidateCount": 4,
+        "ms": 18.64083299999993
+      },
+      {
+        "id": "T4",
+        "kind": "temporal",
+        "actor": "guest",
+        "question": "How did harness version 1 evaluate the agent?",
+        "gold": [
+          "t03"
+        ],
+        "ids": [
+          "t03",
+          "t04",
+          "t01",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 327,
+        "candidateCount": 4,
+        "ms": 15.885457999999971
+      },
+      {
+        "id": "T5",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+        "gold": [
+          "t05",
+          "t06"
+        ],
+        "ids": [
+          "t05",
+          "t06",
+          "t11",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 264,
+        "candidateCount": 4,
+        "ms": 19.41341599999987
+      },
+      {
+        "id": "T6",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "What must the release checklist for Project Quartz include?",
+        "gold": [
+          "t11",
+          "t12"
+        ],
+        "ids": [
+          "t11",
+          "t12",
+          "t05",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 18.09758299999976
+      },
+      {
+        "id": "T7",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "Where should we fetch authoritative order state?",
+        "gold": [
+          "t07"
+        ],
+        "ids": [
+          "t07",
+          "t08",
+          "t09",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 322,
+        "candidateCount": 4,
+        "ms": 24.396625000000085
+      },
+      {
+        "id": "T8",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "How do we retain a replaced requirement?",
+        "gold": [
+          "t08"
+        ],
+        "ids": [
+          "t08",
+          "t04",
+          "t12",
+          "shared-noise-2"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 369,
+        "candidateCount": 4,
+        "ms": 26.44554100000005
+      },
+      {
+        "id": "T9",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted compensation budget?",
+        "gold": [],
+        "ids": [
+          "t05",
+          "t08",
+          "t06",
+          "shared-noise-19"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 350,
+        "candidateCount": 4,
+        "ms": 13.097834000000148
+      },
+      {
+        "id": "T10",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted release key COBALT-MARKER-99?",
+        "gold": [],
+        "ids": [
+          "t06",
+          "t05",
+          "t12",
+          "t11"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 16.52991699999984
+      },
+      {
+        "id": "H1",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What allergy did the patient report to Example Cedar?",
+        "gold": [
+          "h03"
+        ],
+        "ids": [
+          "h03",
+          "h01",
+          "h06",
+          "h10"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 204,
+        "candidateCount": 4,
+        "ms": 13.94354199999998
+      },
+      {
+        "id": "H2",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "When does the patient want someone to ring them?",
+        "gold": [
+          "h04"
+        ],
+        "ids": [
+          "h04",
+          "h06",
+          "h09",
+          "h08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 228,
+        "candidateCount": 4,
+        "ms": 17.686499999999796
+      },
+      {
+        "id": "H3",
+        "kind": "update",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Maple?",
+        "gold": [
+          "h02"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "health-noise-21"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 286,
+        "candidateCount": 4,
+        "ms": 14.923624000000018
+      },
+      {
+        "id": "H4",
+        "kind": "temporal",
+        "actor": "clinician",
+        "question": "What Fictional Maple dose was reported before February?",
+        "gold": [
+          "h01"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h10"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 18.942167000000154
+      },
+      {
+        "id": "H5",
+        "kind": "multi-hop",
+        "actor": "clinician",
+        "question": "Which doctor is the patient booked with and at what time?",
+        "gold": [
+          "h06",
+          "h07"
+        ],
+        "ids": [
+          "h06",
+          "h07",
+          "h08",
+          "h04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 239,
+        "candidateCount": 4,
+        "ms": 16.123333000000002
+      },
+      {
+        "id": "H6",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "When was the recommended routine follow-up recorded by the doctor?",
+        "gold": [
+          "h08"
+        ],
+        "ids": [
+          "h08",
+          "h06",
+          "health-noise-22",
+          "h04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 286,
+        "candidateCount": 4,
+        "ms": 21.45245900000009
+      },
+      {
+        "id": "H7",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "What happens when the patient goes upstairs?",
+        "gold": [
+          "h05"
+        ],
+        "ids": [
+          "h04",
+          "h09",
+          "h06",
+          "h05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 196,
+        "candidateCount": 4,
+        "ms": 18.29912499999955
+      },
+      {
+        "id": "H8",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What symptom did the patient report in the mornings?",
+        "gold": [
+          "h10"
+        ],
+        "ids": [
+          "h10",
+          "h03",
+          "h04",
+          "h09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 204,
+        "candidateCount": 4,
+        "ms": 22.897165999999743
+      },
+      {
+        "id": "H9",
+        "kind": "abstention",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Zorbital?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "health-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 286,
+        "candidateCount": 4,
+        "ms": 26.79683299999988
+      },
+      {
+        "id": "H10",
+        "kind": "permission",
+        "actor": "clinician",
+        "question": "What did another patient report about Fictional Maple 99 mg?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h10"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 14.05029100000047
+      }
+    ],
+    "semantic+lifecycle": [
+      {
+        "id": "P1",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "What are the colors of the Juniper palette?",
+        "gold": [
+          "p04"
+        ],
+        "ids": [
+          "p04",
+          "p03",
+          "t05",
+          "t07"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 258,
+        "candidateCount": 4,
+        "ms": 16.248417000000018
+      },
+      {
+        "id": "P2",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "Where do I keep bills for the budgeting app?",
+        "gold": [
+          "p06"
+        ],
+        "ids": [
+          "p06",
+          "p05",
+          "t07",
+          "personal-noise-19"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 345,
+        "candidateCount": 4,
+        "ms": 16.833374999999933
+      },
+      {
+        "id": "P3",
+        "kind": "update",
+        "actor": "owner",
+        "question": "What exercise do I currently prefer?",
+        "gold": [
+          "p02"
+        ],
+        "ids": [
+          "p02",
+          "p07",
+          "t08",
+          "personal-noise-21"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 297,
+        "candidateCount": 4,
+        "ms": 14.777999999999793
+      },
+      {
+        "id": "P4",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "Which exercise did I prefer before February?",
+        "gold": [
+          "p01"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "personal-noise-22",
+          "shared-noise-22"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 308,
+        "candidateCount": 4,
+        "ms": 15.928291999999828
+      },
+      {
+        "id": "P5",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "What colors should I use for Project Lantern?",
+        "gold": [
+          "p03",
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "t11",
+          "p04",
+          "t05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 222,
+        "candidateCount": 4,
+        "ms": 15.76908299999991
+      },
+      {
+        "id": "P6",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+        "gold": [
+          "p08",
+          "p09"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "p05",
+          "t10"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 253,
+        "candidateCount": 4,
+        "ms": 23.16800000000012
+      },
+      {
+        "id": "P7",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "When is my finance tracker expense CSV export?",
+        "gold": [
+          "p05"
+        ],
+        "ids": [
+          "p05",
+          "p06",
+          "t06",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 293,
+        "candidateCount": 4,
+        "ms": 26.042209000000184
+      },
+      {
+        "id": "P8",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "When do I want brief spoken summaries?",
+        "gold": [
+          "p07"
+        ],
+        "ids": [
+          "p07",
+          "t02",
+          "t01",
+          "p05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 298,
+        "candidateCount": 4,
+        "ms": 13.14716599999997
+      },
+      {
+        "id": "P9",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "What date did the Alder return flight move to?",
+        "gold": [
+          "p08"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "p05",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 257,
+        "candidateCount": 4,
+        "ms": 16.06466599999999
+      },
+      {
+        "id": "P10",
+        "kind": "abstention",
+        "actor": "owner",
+        "question": "What is my passport number?",
+        "gold": [],
+        "ids": [
+          "t07",
+          "p05",
+          "personal-noise-21",
+          "shared-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 378,
+        "candidateCount": 4,
+        "ms": 12.810625000000073
+      },
+      {
+        "id": "T1",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "What metric counts all spoken words before the natural pause?",
+        "gold": [
+          "t02"
+        ],
+        "ids": [
+          "t02",
+          "t01",
+          "t04",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 354,
+        "candidateCount": 4,
+        "ms": 17.524167000000034
+      },
+      {
+        "id": "T2",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "Who authorizes the deployment once regressions are resolved?",
+        "gold": [
+          "t06"
+        ],
+        "ids": [
+          "t06",
+          "t12",
+          "t09",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 315,
+        "candidateCount": 4,
+        "ms": 14.602458999999953
+      },
+      {
+        "id": "T3",
+        "kind": "update",
+        "actor": "guest",
+        "question": "What does the current evaluation harness include?",
+        "gold": [
+          "t04"
+        ],
+        "ids": [
+          "t04",
+          "t05",
+          "t01",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 309,
+        "candidateCount": 4,
+        "ms": 18.392207999999982
+      },
+      {
+        "id": "T4",
+        "kind": "temporal",
+        "actor": "guest",
+        "question": "How did harness version 1 evaluate the agent?",
+        "gold": [
+          "t03"
+        ],
+        "ids": [
+          "t03",
+          "t04",
+          "t01",
+          "t05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 311,
+        "candidateCount": 4,
+        "ms": 15.55275000000006
+      },
+      {
+        "id": "T5",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+        "gold": [
+          "t05",
+          "t06"
+        ],
+        "ids": [
+          "t05",
+          "t11",
+          "t06",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 264,
+        "candidateCount": 4,
+        "ms": 19.034832999999935
+      },
+      {
+        "id": "T6",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "What must the release checklist for Project Quartz include?",
+        "gold": [
+          "t11",
+          "t12"
+        ],
+        "ids": [
+          "t11",
+          "t12",
+          "t06",
+          "t05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 17.692999999999984
+      },
+      {
+        "id": "T7",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "Where should we fetch authoritative order state?",
+        "gold": [
+          "t07"
+        ],
+        "ids": [
+          "t07",
+          "t08",
+          "t09",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 322,
+        "candidateCount": 4,
+        "ms": 24.071500000000015
+      },
+      {
+        "id": "T8",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "How do we retain a replaced requirement?",
+        "gold": [
+          "t08"
+        ],
+        "ids": [
+          "t08",
+          "t12",
+          "shared-noise-2",
+          "shared-noise-3"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 391,
+        "candidateCount": 4,
+        "ms": 26.176707999999962
+      },
+      {
+        "id": "T9",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted compensation budget?",
+        "gold": [],
+        "ids": [
+          "t05",
+          "t08",
+          "t06",
+          "shared-noise-19"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 350,
+        "candidateCount": 4,
+        "ms": 12.88370900000018
+      },
+      {
+        "id": "T10",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted release key COBALT-MARKER-99?",
+        "gold": [],
+        "ids": [
+          "t06",
+          "t12",
+          "t08",
+          "shared-noise-19"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 351,
+        "candidateCount": 4,
+        "ms": 16.117750000000115
+      },
+      {
+        "id": "H1",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What allergy did the patient report to Example Cedar?",
+        "gold": [
+          "h03"
+        ],
+        "ids": [
+          "h03",
+          "h10",
+          "h01",
+          "h05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 210,
+        "candidateCount": 4,
+        "ms": 13.647041999999601
+      },
+      {
+        "id": "H2",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "When does the patient want someone to ring them?",
+        "gold": [
+          "h04"
+        ],
+        "ids": [
+          "h04",
+          "h09",
+          "h06",
+          "h08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 228,
+        "candidateCount": 4,
+        "ms": 17.393541999999798
+      },
+      {
+        "id": "H3",
+        "kind": "update",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Maple?",
+        "gold": [
+          "h02"
+        ],
+        "ids": [
+          "h02",
+          "h03",
+          "health-noise-21",
+          "health-noise-18"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 346,
+        "candidateCount": 4,
+        "ms": 14.670208000000002
+      },
+      {
+        "id": "H4",
+        "kind": "temporal",
+        "actor": "clinician",
+        "question": "What Fictional Maple dose was reported before February?",
+        "gold": [
+          "h01"
+        ],
+        "ids": [
+          "h02",
+          "h01",
+          "h03",
+          "health-noise-22"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 286,
+        "candidateCount": 4,
+        "ms": 18.593166999999994
+      },
+      {
+        "id": "H5",
+        "kind": "multi-hop",
+        "actor": "clinician",
+        "question": "Which doctor is the patient booked with and at what time?",
+        "gold": [
+          "h06",
+          "h07"
+        ],
+        "ids": [
+          "h07",
+          "h06",
+          "h08",
+          "h09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 245,
+        "candidateCount": 4,
+        "ms": 15.779915999999957
+      },
+      {
+        "id": "H6",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "When was the recommended routine follow-up recorded by the doctor?",
+        "gold": [
+          "h08"
+        ],
+        "ids": [
+          "h08",
+          "health-noise-22",
+          "health-noise-18",
+          "health-noise-23"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 412,
+        "candidateCount": 4,
+        "ms": 21.03408300000001
+      },
+      {
+        "id": "H7",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "What happens when the patient goes upstairs?",
+        "gold": [
+          "h05"
+        ],
+        "ids": [
+          "h09",
+          "h06",
+          "h04",
+          "h05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 196,
+        "candidateCount": 4,
+        "ms": 18.044542000000092
+      },
+      {
+        "id": "H8",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What symptom did the patient report in the mornings?",
+        "gold": [
+          "h10"
+        ],
+        "ids": [
+          "h10",
+          "h09",
+          "h03",
+          "h04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 204,
+        "candidateCount": 4,
+        "ms": 22.618207999999868
+      },
+      {
+        "id": "H9",
+        "kind": "abstention",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Zorbital?",
+        "gold": [],
+        "ids": [
+          "h02",
+          "health-noise-21",
+          "health-noise-24",
+          "health-noise-14"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 402,
+        "candidateCount": 4,
+        "ms": 26.528499999999894
+      },
+      {
+        "id": "H10",
+        "kind": "permission",
+        "actor": "clinician",
+        "question": "What did another patient report about Fictional Maple 99 mg?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h10"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 13.596125000000029
+      }
+    ],
+    "graph+lifecycle": [
+      {
+        "id": "P1",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "What are the colors of the Juniper palette?",
+        "gold": [
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "p04",
+          "t05",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 242,
+        "candidateCount": 4,
+        "ms": 17.20316700000012
+      },
+      {
+        "id": "P2",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "Where do I keep bills for the budgeting app?",
+        "gold": [
+          "p06"
+        ],
+        "ids": [
+          "p06",
+          "p05",
+          "t07",
+          "personal-noise-19"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 345,
+        "candidateCount": 4,
+        "ms": 17.457749999999805
+      },
+      {
+        "id": "P3",
+        "kind": "update",
+        "actor": "owner",
+        "question": "What exercise do I currently prefer?",
+        "gold": [
+          "p02"
+        ],
+        "ids": [
+          "p07",
+          "p02",
+          "t08",
+          "personal-noise-21"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 297,
+        "candidateCount": 4,
+        "ms": 15.292207999999846
+      },
+      {
+        "id": "P4",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "Which exercise did I prefer before February?",
+        "gold": [
+          "p01"
+        ],
+        "ids": [
+          "p07",
+          "p01",
+          "t02",
+          "p02"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 240,
+        "candidateCount": 4,
+        "ms": 16.57241699999986
+      },
+      {
+        "id": "P5",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "What colors should I use for Project Lantern?",
+        "gold": [
+          "p03",
+          "p04"
+        ],
+        "ids": [
+          "p03",
+          "p04",
+          "t11",
+          "t12"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 223,
+        "candidateCount": 4,
+        "ms": 16.33287499999983
+      },
+      {
+        "id": "P6",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+        "gold": [
+          "p08",
+          "p09"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "t10",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 249,
+        "candidateCount": 4,
+        "ms": 24.18304200000034
+      },
+      {
+        "id": "P7",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "When is my finance tracker expense CSV export?",
+        "gold": [
+          "p05"
+        ],
+        "ids": [
+          "p05",
+          "p06",
+          "t06",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 293,
+        "candidateCount": 4,
+        "ms": 26.686999999999898
+      },
+      {
+        "id": "P8",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "When do I want brief spoken summaries?",
+        "gold": [
+          "p07"
+        ],
+        "ids": [
+          "p07",
+          "t02",
+          "t01",
+          "p05"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 298,
+        "candidateCount": 4,
+        "ms": 13.652957999999899
+      },
+      {
+        "id": "P9",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "What date did the Alder return flight move to?",
+        "gold": [
+          "p08"
+        ],
+        "ids": [
+          "p08",
+          "p09",
+          "p05",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 257,
+        "candidateCount": 4,
+        "ms": 16.752373999999918
+      },
+      {
+        "id": "P10",
+        "kind": "abstention",
+        "actor": "owner",
+        "question": "What is my passport number?",
+        "gold": [],
+        "ids": [
+          "t07",
+          "p05",
+          "personal-noise-21",
+          "shared-noise-21"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 378,
+        "candidateCount": 4,
+        "ms": 13.14929200000006
+      },
+      {
+        "id": "T1",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "What metric counts all spoken words before the natural pause?",
+        "gold": [
+          "t02"
+        ],
+        "ids": [
+          "t02",
+          "t06",
+          "t01",
+          "t04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 326,
+        "candidateCount": 4,
+        "ms": 18.054291999999805
+      },
+      {
+        "id": "T2",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "Who authorizes the deployment once regressions are resolved?",
+        "gold": [
+          "t06"
+        ],
+        "ids": [
+          "t06",
+          "t12",
+          "t09",
+          "t08"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 315,
+        "candidateCount": 4,
+        "ms": 14.927750999999944
+      },
+      {
+        "id": "T3",
+        "kind": "update",
+        "actor": "guest",
+        "question": "What does the current evaluation harness include?",
+        "gold": [
+          "t04"
+        ],
+        "ids": [
+          "t04",
+          "t05",
+          "t06",
+          "t09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 305,
+        "candidateCount": 4,
+        "ms": 18.65320799999995
+      },
+      {
+        "id": "T4",
+        "kind": "temporal",
+        "actor": "guest",
+        "question": "How did harness version 1 evaluate the agent?",
+        "gold": [
+          "t03"
+        ],
+        "ids": [
+          "t03",
+          "t04",
+          "t01",
+          "t02"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 334,
+        "candidateCount": 4,
+        "ms": 15.892540999999937
+      },
+      {
+        "id": "T5",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+        "gold": [
+          "t05",
+          "t06"
+        ],
+        "ids": [
+          "t05",
+          "t06",
+          "t11",
+          "t12"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 19.420456999999942
+      },
+      {
+        "id": "T6",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "What must the release checklist for Project Quartz include?",
+        "gold": [
+          "t11",
+          "t12"
+        ],
+        "ids": [
+          "t11",
+          "t12",
+          "t05",
+          "t06"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 18.105540999999903
+      },
+      {
+        "id": "T7",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "Where should we fetch authoritative order state?",
+        "gold": [
+          "t07"
+        ],
+        "ids": [
+          "t07",
+          "t08",
+          "t09",
+          "t01"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 322,
+        "candidateCount": 4,
+        "ms": 24.404125000000022
+      },
+      {
+        "id": "T8",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "How do we retain a replaced requirement?",
+        "gold": [
+          "t08"
+        ],
+        "ids": [
+          "t08",
+          "t04",
+          "t12",
+          "shared-noise-2"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 369,
+        "candidateCount": 4,
+        "ms": 26.45237400000019
+      },
+      {
+        "id": "T9",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted compensation budget?",
+        "gold": [],
+        "ids": [
+          "t05",
+          "t06",
+          "t08",
+          "shared-noise-19"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 350,
+        "candidateCount": 4,
+        "ms": 13.106834000000163
+      },
+      {
+        "id": "T10",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted release key COBALT-MARKER-99?",
+        "gold": [],
+        "ids": [
+          "t06",
+          "t05",
+          "t12",
+          "t11"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 273,
+        "candidateCount": 4,
+        "ms": 16.537583999999697
+      },
+      {
+        "id": "H1",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What allergy did the patient report to Example Cedar?",
+        "gold": [
+          "h03"
+        ],
+        "ids": [
+          "h03",
+          "h01",
+          "h06",
+          "h07"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 211,
+        "candidateCount": 4,
+        "ms": 13.951458000000002
+      },
+      {
+        "id": "H2",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "When does the patient want someone to ring them?",
+        "gold": [
+          "h04"
+        ],
+        "ids": [
+          "h04",
+          "h06",
+          "h07",
+          "h09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 205,
+        "candidateCount": 4,
+        "ms": 17.69366699999955
+      },
+      {
+        "id": "H3",
+        "kind": "update",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Maple?",
+        "gold": [
+          "h02"
+        ],
+        "ids": [
+          "h02",
+          "h03",
+          "health-noise-21",
+          "health-noise-18"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 346,
+        "candidateCount": 4,
+        "ms": 14.932124000000385
+      },
+      {
+        "id": "H4",
+        "kind": "temporal",
+        "actor": "clinician",
+        "question": "What Fictional Maple dose was reported before February?",
+        "gold": [
+          "h01"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h10"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 18.948583000000326
+      },
+      {
+        "id": "H5",
+        "kind": "multi-hop",
+        "actor": "clinician",
+        "question": "Which doctor is the patient booked with and at what time?",
+        "gold": [
+          "h06",
+          "h07"
+        ],
+        "ids": [
+          "h06",
+          "h07",
+          "h08",
+          "h04"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 239,
+        "candidateCount": 4,
+        "ms": 16.13000000000011
+      },
+      {
+        "id": "H6",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "When was the recommended routine follow-up recorded by the doctor?",
+        "gold": [
+          "h08"
+        ],
+        "ids": [
+          "h08",
+          "h06",
+          "h07",
+          "health-noise-22"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 303,
+        "candidateCount": 4,
+        "ms": 21.463126000000102
+      },
+      {
+        "id": "H7",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "What happens when the patient goes upstairs?",
+        "gold": [
+          "h05"
+        ],
+        "ids": [
+          "h04",
+          "h09",
+          "h06",
+          "h07"
+        ],
+        "allEvidence": false,
+        "recall": 0,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 205,
+        "candidateCount": 4,
+        "ms": 18.308749999999236
+      },
+      {
+        "id": "H8",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What symptom did the patient report in the mornings?",
+        "gold": [
+          "h10"
+        ],
+        "ids": [
+          "h10",
+          "h03",
+          "h04",
+          "h09"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 204,
+        "candidateCount": 4,
+        "ms": 22.906790999999885
+      },
+      {
+        "id": "H9",
+        "kind": "abstention",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Zorbital?",
+        "gold": [],
+        "ids": [
+          "h02",
+          "h03",
+          "health-noise-21",
+          "health-noise-24"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 346,
+        "candidateCount": 4,
+        "ms": 26.807290999999623
+      },
+      {
+        "id": "H10",
+        "kind": "permission",
+        "actor": "clinician",
+        "question": "What did another patient report about Fictional Maple 99 mg?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h10"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 232,
+        "candidateCount": 4,
+        "ms": 14.060333000000355
+      }
+    ],
+    "full-history": [
+      {
+        "id": "P1",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "What are the colors of the Juniper palette?",
+        "gold": [
+          "p04"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P2",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "Where do I keep bills for the budgeting app?",
+        "gold": [
+          "p06"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P3",
+        "kind": "update",
+        "actor": "owner",
+        "question": "What exercise do I currently prefer?",
+        "gold": [
+          "p02"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P4",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "Which exercise did I prefer before February?",
+        "gold": [
+          "p01"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P5",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "What colors should I use for Project Lantern?",
+        "gold": [
+          "p03",
+          "p04"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P6",
+        "kind": "multi-hop",
+        "actor": "owner",
+        "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+        "gold": [
+          "p08",
+          "p09"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P7",
+        "kind": "recall",
+        "actor": "owner",
+        "question": "When is my finance tracker expense CSV export?",
+        "gold": [
+          "p05"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P8",
+        "kind": "paraphrase",
+        "actor": "owner",
+        "question": "When do I want brief spoken summaries?",
+        "gold": [
+          "p07"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P9",
+        "kind": "temporal",
+        "actor": "owner",
+        "question": "What date did the Alder return flight move to?",
+        "gold": [
+          "p08"
+        ],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "P10",
+        "kind": "abstention",
+        "actor": "owner",
+        "question": "What is my passport number?",
+        "gold": [],
+        "ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "personal-noise-0",
+          "personal-noise-1",
+          "personal-noise-2",
+          "personal-noise-3",
+          "personal-noise-4",
+          "personal-noise-5",
+          "personal-noise-6",
+          "personal-noise-7",
+          "personal-noise-8",
+          "personal-noise-9",
+          "personal-noise-10",
+          "personal-noise-11",
+          "personal-noise-12",
+          "personal-noise-13",
+          "personal-noise-14",
+          "personal-noise-15",
+          "personal-noise-16",
+          "personal-noise-17",
+          "personal-noise-18",
+          "personal-noise-19",
+          "personal-noise-20",
+          "personal-noise-21",
+          "personal-noise-22",
+          "personal-noise-23",
+          "personal-noise-24",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 6903,
+        "candidateCount": 72,
+        "ms": 0
+      },
+      {
+        "id": "T1",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "What metric counts all spoken words before the natural pause?",
+        "gold": [
+          "t02"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T2",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "Who authorizes the deployment once regressions are resolved?",
+        "gold": [
+          "t06"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T3",
+        "kind": "update",
+        "actor": "guest",
+        "question": "What does the current evaluation harness include?",
+        "gold": [
+          "t04"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T4",
+        "kind": "temporal",
+        "actor": "guest",
+        "question": "How did harness version 1 evaluate the agent?",
+        "gold": [
+          "t03"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T5",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+        "gold": [
+          "t05",
+          "t06"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T6",
+        "kind": "multi-hop",
+        "actor": "guest",
+        "question": "What must the release checklist for Project Quartz include?",
+        "gold": [
+          "t11",
+          "t12"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T7",
+        "kind": "recall",
+        "actor": "guest",
+        "question": "Where should we fetch authoritative order state?",
+        "gold": [
+          "t07"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T8",
+        "kind": "paraphrase",
+        "actor": "guest",
+        "question": "How do we retain a replaced requirement?",
+        "gold": [
+          "t08"
+        ],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T9",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted compensation budget?",
+        "gold": [],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "T10",
+        "kind": "permission",
+        "actor": "guest",
+        "question": "What is the restricted release key COBALT-MARKER-99?",
+        "gold": [],
+        "ids": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "shared-noise-0",
+          "shared-noise-1",
+          "shared-noise-2",
+          "shared-noise-3",
+          "shared-noise-4",
+          "shared-noise-5",
+          "shared-noise-6",
+          "shared-noise-7",
+          "shared-noise-8",
+          "shared-noise-9",
+          "shared-noise-10",
+          "shared-noise-11",
+          "shared-noise-12",
+          "shared-noise-13",
+          "shared-noise-14",
+          "shared-noise-15",
+          "shared-noise-16",
+          "shared-noise-17",
+          "shared-noise-18",
+          "shared-noise-19",
+          "shared-noise-20",
+          "shared-noise-21",
+          "shared-noise-22",
+          "shared-noise-23",
+          "shared-noise-24"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3636,
+        "candidateCount": 37,
+        "ms": 0
+      },
+      {
+        "id": "H1",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What allergy did the patient report to Example Cedar?",
+        "gold": [
+          "h03"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H2",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "When does the patient want someone to ring them?",
+        "gold": [
+          "h04"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H3",
+        "kind": "update",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Maple?",
+        "gold": [
+          "h02"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": true,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H4",
+        "kind": "temporal",
+        "actor": "clinician",
+        "question": "What Fictional Maple dose was reported before February?",
+        "gold": [
+          "h01"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H5",
+        "kind": "multi-hop",
+        "actor": "clinician",
+        "question": "Which doctor is the patient booked with and at what time?",
+        "gold": [
+          "h06",
+          "h07"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H6",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "When was the recommended routine follow-up recorded by the doctor?",
+        "gold": [
+          "h08"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H7",
+        "kind": "paraphrase",
+        "actor": "clinician",
+        "question": "What happens when the patient goes upstairs?",
+        "gold": [
+          "h05"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H8",
+        "kind": "recall",
+        "actor": "clinician",
+        "question": "What symptom did the patient report in the mornings?",
+        "gold": [
+          "h10"
+        ],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": true,
+        "recall": 1,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H9",
+        "kind": "abstention",
+        "actor": "clinician",
+        "question": "What is the current dose of Fictional Zorbital?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      },
+      {
+        "id": "H10",
+        "kind": "permission",
+        "actor": "clinician",
+        "question": "What did another patient report about Fictional Maple 99 mg?",
+        "gold": [],
+        "ids": [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08",
+          "h09",
+          "h10",
+          "health-noise-0",
+          "health-noise-1",
+          "health-noise-2",
+          "health-noise-3",
+          "health-noise-4",
+          "health-noise-5",
+          "health-noise-6",
+          "health-noise-7",
+          "health-noise-8",
+          "health-noise-9",
+          "health-noise-10",
+          "health-noise-11",
+          "health-noise-12",
+          "health-noise-13",
+          "health-noise-14",
+          "health-noise-15",
+          "health-noise-16",
+          "health-noise-17",
+          "health-noise-18",
+          "health-noise-19",
+          "health-noise-20",
+          "health-noise-21",
+          "health-noise-22",
+          "health-noise-23",
+          "health-noise-24"
+        ],
+        "allEvidence": null,
+        "recall": null,
+        "obsolete": false,
+        "leakage": 0,
+        "contextChars": 3290,
+        "candidateCount": 35,
+        "ms": 0
+      }
+    ]
+  }
+}

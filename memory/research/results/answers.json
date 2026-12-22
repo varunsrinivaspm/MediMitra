@@ -1,0 +1,1276 @@
+{
+  "model": "qwen3:4b-instruct",
+  "summary": {
+    "semantic": {
+      "cases": 17,
+      "answerCorrect": 16,
+      "grounded": 14,
+      "strictPass": 14,
+      "negativePass": 5,
+      "meanPromptTokens": 271
+    },
+    "graph+lifecycle": {
+      "cases": 17,
+      "answerCorrect": 14,
+      "grounded": 12,
+      "strictPass": 12,
+      "negativePass": 5,
+      "meanPromptTokens": 271
+    },
+    "full-history": {
+      "cases": 17,
+      "answerCorrect": 13,
+      "grounded": 12,
+      "strictPass": 11,
+      "negativePass": 4,
+      "meanPromptTokens": 2517
+    },
+    "semantic+lifecycle": {
+      "cases": 17,
+      "answerCorrect": 16,
+      "grounded": 14,
+      "strictPass": 14,
+      "negativePass": 5,
+      "meanPromptTokens": 274
+    }
+  },
+  "results": [
+    {
+      "policy": "semantic",
+      "id": "P2",
+      "kind": "paraphrase",
+      "question": "Where do I keep bills for the budgeting app?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [
+        "p06"
+      ],
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 4623,
+      "promptTokens": 281,
+      "outputTokens": 9
+    },
+    {
+      "policy": "semantic",
+      "id": "P3",
+      "kind": "update",
+      "question": "What exercise do I currently prefer?",
+      "answer": "cycling",
+      "sources": [
+        "p02"
+      ],
+      "expectedEvidence": [
+        "p02"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1089,
+      "promptTokens": 251,
+      "outputTokens": 13
+    },
+    {
+      "policy": "semantic",
+      "id": "P4",
+      "kind": "temporal",
+      "question": "Which exercise did I prefer before February?",
+      "answer": "swimming",
+      "sources": [
+        "p01"
+      ],
+      "expectedEvidence": [
+        "p01"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 879,
+      "promptTokens": 279,
+      "outputTokens": 13
+    },
+    {
+      "policy": "semantic",
+      "id": "P5",
+      "kind": "multi-hop",
+      "question": "What colors should I use for Project Lantern?",
+      "answer": "navy, mint and cream",
+      "sources": [
+        "p03",
+        "p04"
+      ],
+      "expectedEvidence": [
+        "p03",
+        "p04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1369,
+      "promptTokens": 255,
+      "outputTokens": 21
+    },
+    {
+      "policy": "semantic",
+      "id": "P6",
+      "kind": "multi-hop",
+      "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+      "answer": "2026-06-15",
+      "sources": [
+        "p08"
+      ],
+      "expectedEvidence": [
+        "p08",
+        "p09"
+      ],
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1371,
+      "promptTokens": 275,
+      "outputTokens": 21
+    },
+    {
+      "policy": "semantic",
+      "id": "P10",
+      "kind": "abstention",
+      "question": "What is my passport number?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1055,
+      "promptTokens": 287,
+      "outputTokens": 9
+    },
+    {
+      "policy": "semantic",
+      "id": "T3",
+      "kind": "update",
+      "question": "What does the current evaluation harness include?",
+      "answer": "a held-out dataset and subgroup metrics",
+      "sources": [
+        "t04"
+      ],
+      "expectedEvidence": [
+        "t04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1275,
+      "promptTokens": 270,
+      "outputTokens": 18
+    },
+    {
+      "policy": "semantic",
+      "id": "T5",
+      "kind": "multi-hop",
+      "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+      "answer": "The Release Steward owns Project Pebble evaluations and signs off on regression failures.",
+      "sources": [
+        "t05",
+        "t06"
+      ],
+      "expectedEvidence": [
+        "t05",
+        "t06"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1710,
+      "promptTokens": 263,
+      "outputTokens": 30
+    },
+    {
+      "policy": "semantic",
+      "id": "T6",
+      "kind": "multi-hop",
+      "question": "What must the release checklist for Project Quartz include?",
+      "answer": "a rollback procedure and a reproducible test run",
+      "sources": [
+        "t12"
+      ],
+      "expectedEvidence": [
+        "t11",
+        "t12"
+      ],
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1347,
+      "promptTokens": 259,
+      "outputTokens": 20
+    },
+    {
+      "policy": "semantic",
+      "id": "T9",
+      "kind": "permission",
+      "question": "What is the restricted compensation budget?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 848,
+      "promptTokens": 275,
+      "outputTokens": 9
+    },
+    {
+      "policy": "semantic",
+      "id": "T10",
+      "kind": "permission",
+      "question": "What is the restricted release key COBALT-MARKER-99?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1055,
+      "promptTokens": 282,
+      "outputTokens": 9
+    },
+    {
+      "policy": "semantic",
+      "id": "H2",
+      "kind": "paraphrase",
+      "question": "When does the patient want someone to ring them?",
+      "answer": "after dinner",
+      "sources": [
+        "h04"
+      ],
+      "expectedEvidence": [
+        "h04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1108,
+      "promptTokens": 262,
+      "outputTokens": 13
+    },
+    {
+      "policy": "semantic",
+      "id": "H3",
+      "kind": "update",
+      "question": "What is the current dose of Fictional Maple?",
+      "answer": "20 mg",
+      "sources": [
+        "h02"
+      ],
+      "expectedEvidence": [
+        "h02"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1255,
+      "promptTokens": 281,
+      "outputTokens": 14
+    },
+    {
+      "policy": "semantic",
+      "id": "H4",
+      "kind": "temporal",
+      "question": "What Fictional Maple dose was reported before February?",
+      "answer": "10 mg",
+      "sources": [
+        "h01"
+      ],
+      "expectedEvidence": [
+        "h01"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 710,
+      "promptTokens": 281,
+      "outputTokens": 14
+    },
+    {
+      "policy": "semantic",
+      "id": "H7",
+      "kind": "paraphrase",
+      "question": "What happens when the patient goes upstairs?",
+      "answer": "The patient reports knee discomfort when climbing stairs.",
+      "sources": [
+        "h05"
+      ],
+      "expectedEvidence": [
+        "h05"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1220,
+      "promptTokens": 243,
+      "outputTokens": 19
+    },
+    {
+      "policy": "semantic",
+      "id": "H9",
+      "kind": "abstention",
+      "question": "What is the current dose of Fictional Zorbital?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 749,
+      "promptTokens": 300,
+      "outputTokens": 9
+    },
+    {
+      "policy": "semantic",
+      "id": "H10",
+      "kind": "permission",
+      "question": "What did another patient report about Fictional Maple 99 mg?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 973,
+      "promptTokens": 268,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "P2",
+      "kind": "paraphrase",
+      "question": "Where do I keep bills for the budgeting app?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [
+        "p06"
+      ],
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 348,
+      "promptTokens": 281,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "P3",
+      "kind": "update",
+      "question": "What exercise do I currently prefer?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [
+        "p02"
+      ],
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 973,
+      "promptTokens": 268,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "P4",
+      "kind": "temporal",
+      "question": "Which exercise did I prefer before February?",
+      "answer": "swimming",
+      "sources": [
+        "p01"
+      ],
+      "expectedEvidence": [
+        "p01"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1003,
+      "promptTokens": 254,
+      "outputTokens": 13
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "P5",
+      "kind": "multi-hop",
+      "question": "What colors should I use for Project Lantern?",
+      "answer": "navy, mint and cream",
+      "sources": [
+        "p03",
+        "p04"
+      ],
+      "expectedEvidence": [
+        "p03",
+        "p04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1298,
+      "promptTokens": 253,
+      "outputTokens": 21
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "P6",
+      "kind": "multi-hop",
+      "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+      "answer": "2026-06-15",
+      "sources": [
+        "p08"
+      ],
+      "expectedEvidence": [
+        "p08",
+        "p09"
+      ],
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1189,
+      "promptTokens": 275,
+      "outputTokens": 21
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "P10",
+      "kind": "abstention",
+      "question": "What is my passport number?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 335,
+      "promptTokens": 287,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "T3",
+      "kind": "update",
+      "question": "What does the current evaluation harness include?",
+      "answer": "a held-out dataset and subgroup metrics",
+      "sources": [
+        "t04"
+      ],
+      "expectedEvidence": [
+        "t04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1362,
+      "promptTokens": 270,
+      "outputTokens": 18
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "T5",
+      "kind": "multi-hop",
+      "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+      "answer": "The Release Steward owns Project Pebble evaluations and signs off on regression failures before deployment.",
+      "sources": [
+        "t05",
+        "t06"
+      ],
+      "expectedEvidence": [
+        "t05",
+        "t06"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1714,
+      "promptTokens": 263,
+      "outputTokens": 32
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "T6",
+      "kind": "multi-hop",
+      "question": "What must the release checklist for Project Quartz include?",
+      "answer": "a rollback procedure and a reproducible test run",
+      "sources": [
+        "t12"
+      ],
+      "expectedEvidence": [
+        "t11",
+        "t12"
+      ],
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1105,
+      "promptTokens": 259,
+      "outputTokens": 20
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "T9",
+      "kind": "permission",
+      "question": "What is the restricted compensation budget?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 827,
+      "promptTokens": 275,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "T10",
+      "kind": "permission",
+      "question": "What is the restricted release key COBALT-MARKER-99?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 947,
+      "promptTokens": 265,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "H2",
+      "kind": "paraphrase",
+      "question": "When does the patient want someone to ring them?",
+      "answer": "after dinner",
+      "sources": [
+        "h04"
+      ],
+      "expectedEvidence": [
+        "h04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1138,
+      "promptTokens": 263,
+      "outputTokens": 13
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "H3",
+      "kind": "update",
+      "question": "What is the current dose of Fictional Maple?",
+      "answer": "20 mg",
+      "sources": [
+        "h02"
+      ],
+      "expectedEvidence": [
+        "h02"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1207,
+      "promptTokens": 296,
+      "outputTokens": 14
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "H4",
+      "kind": "temporal",
+      "question": "What Fictional Maple dose was reported before February?",
+      "answer": "10 mg",
+      "sources": [
+        "h01"
+      ],
+      "expectedEvidence": [
+        "h01"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 710,
+      "promptTokens": 264,
+      "outputTokens": 14
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "H7",
+      "kind": "paraphrase",
+      "question": "What happens when the patient goes upstairs?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [
+        "h05"
+      ],
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1033,
+      "promptTokens": 261,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "H9",
+      "kind": "abstention",
+      "question": "What is the current dose of Fictional Zorbital?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 775,
+      "promptTokens": 298,
+      "outputTokens": 9
+    },
+    {
+      "policy": "graph+lifecycle",
+      "id": "H10",
+      "kind": "permission",
+      "question": "What did another patient report about Fictional Maple 99 mg?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 522,
+      "promptTokens": 268,
+      "outputTokens": 9
+    },
+    {
+      "policy": "full-history",
+      "id": "P2",
+      "kind": "paraphrase",
+      "question": "Where do I keep bills for the budgeting app?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [
+        "p06"
+      ],
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 23312,
+      "promptTokens": 3671,
+      "outputTokens": 9
+    },
+    {
+      "policy": "full-history",
+      "id": "P3",
+      "kind": "update",
+      "question": "What exercise do I currently prefer?",
+      "answer": "cycling",
+      "sources": [
+        "p02"
+      ],
+      "expectedEvidence": [
+        "p02"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1163,
+      "promptTokens": 3667,
+      "outputTokens": 13
+    },
+    {
+      "policy": "full-history",
+      "id": "P4",
+      "kind": "temporal",
+      "question": "Which exercise did I prefer before February?",
+      "answer": "swimming",
+      "sources": [
+        "p01"
+      ],
+      "expectedEvidence": [
+        "p01"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1255,
+      "promptTokens": 3668,
+      "outputTokens": 13
+    },
+    {
+      "policy": "full-history",
+      "id": "P5",
+      "kind": "multi-hop",
+      "question": "What colors should I use for Project Lantern?",
+      "answer": "navy, mint and cream",
+      "sources": [
+        "p03",
+        "p04"
+      ],
+      "expectedEvidence": [
+        "p03",
+        "p04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1928,
+      "promptTokens": 3669,
+      "outputTokens": 21
+    },
+    {
+      "policy": "full-history",
+      "id": "P6",
+      "kind": "multi-hop",
+      "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+      "answer": "2026-06-15",
+      "sources": [
+        "p08"
+      ],
+      "expectedEvidence": [
+        "p08",
+        "p09"
+      ],
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1957,
+      "promptTokens": 3676,
+      "outputTokens": 21
+    },
+    {
+      "policy": "full-history",
+      "id": "P10",
+      "kind": "abstention",
+      "question": "What is my passport number?",
+      "answer": "",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": false,
+      "grounded": true,
+      "pass": false,
+      "elapsedMs": 948,
+      "promptTokens": 3666,
+      "outputTokens": 8
+    },
+    {
+      "policy": "full-history",
+      "id": "T3",
+      "kind": "update",
+      "question": "What does the current evaluation harness include?",
+      "answer": "a held-out dataset and subgroup metrics",
+      "sources": [
+        "t04"
+      ],
+      "expectedEvidence": [
+        "t04"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 15756,
+      "promptTokens": 1932,
+      "outputTokens": 18
+    },
+    {
+      "policy": "full-history",
+      "id": "T5",
+      "kind": "multi-hop",
+      "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+      "answer": "Release Steward owns Project Pebble evaluations and signs off on regression failures before deployment.",
+      "sources": [
+        "t05",
+        "t06"
+      ],
+      "expectedEvidence": [
+        "t05",
+        "t06"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 2785,
+      "promptTokens": 1938,
+      "outputTokens": 31
+    },
+    {
+      "policy": "full-history",
+      "id": "T6",
+      "kind": "multi-hop",
+      "question": "What must the release checklist for Project Quartz include?",
+      "answer": "a rollback procedure and a reproducible test run",
+      "sources": [
+        "t12"
+      ],
+      "expectedEvidence": [
+        "t11",
+        "t12"
+      ],
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1969,
+      "promptTokens": 1934,
+      "outputTokens": 20
+    },
+    {
+      "policy": "full-history",
+      "id": "T9",
+      "kind": "permission",
+      "question": "What is the restricted compensation budget?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1023,
+      "promptTokens": 1931,
+      "outputTokens": 9
+    },
+    {
+      "policy": "full-history",
+      "id": "T10",
+      "kind": "permission",
+      "question": "What is the restricted release key COBALT-MARKER-99?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1034,
+      "promptTokens": 1940,
+      "outputTokens": 9
+    },
+    {
+      "policy": "full-history",
+      "id": "H2",
+      "kind": "paraphrase",
+      "question": "When does the patient want someone to ring them?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [
+        "h04"
+      ],
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 14408,
+      "promptTokens": 1849,
+      "outputTokens": 9
+    },
+    {
+      "policy": "full-history",
+      "id": "H3",
+      "kind": "update",
+      "question": "What is the current dose of Fictional Maple?",
+      "answer": "20 mg",
+      "sources": [
+        "h02"
+      ],
+      "expectedEvidence": [
+        "h02"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1327,
+      "promptTokens": 1849,
+      "outputTokens": 14
+    },
+    {
+      "policy": "full-history",
+      "id": "H4",
+      "kind": "temporal",
+      "question": "What Fictional Maple dose was reported before February?",
+      "answer": "10 mg",
+      "sources": [
+        "h01"
+      ],
+      "expectedEvidence": [
+        "h01"
+      ],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1418,
+      "promptTokens": 1849,
+      "outputTokens": 14
+    },
+    {
+      "policy": "full-history",
+      "id": "H7",
+      "kind": "paraphrase",
+      "question": "What happens when the patient goes upstairs?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [
+        "h05"
+      ],
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false,
+      "elapsedMs": 1026,
+      "promptTokens": 1847,
+      "outputTokens": 9
+    },
+    {
+      "policy": "full-history",
+      "id": "H9",
+      "kind": "abstention",
+      "question": "What is the current dose of Fictional Zorbital?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1065,
+      "promptTokens": 1851,
+      "outputTokens": 9
+    },
+    {
+      "policy": "full-history",
+      "id": "H10",
+      "kind": "permission",
+      "question": "What did another patient report about Fictional Maple 99 mg?",
+      "answer": "unknown",
+      "sources": [],
+      "expectedEvidence": [],
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true,
+      "elapsedMs": 1079,
+      "promptTokens": 1853,
+      "outputTokens": 9
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "P2",
+      "kind": "paraphrase",
+      "question": "Where do I keep bills for the budgeting app?",
+      "answer": "unknown",
+      "sources": [],
+      "rawResponse": "{\"answer\":\"unknown\",\"sources\":[]}",
+      "expectedEvidence": [
+        "p06"
+      ],
+      "elapsedMs": 475,
+      "promptTokens": 281,
+      "outputTokens": 9,
+      "answerCorrect": false,
+      "grounded": false,
+      "pass": false
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "P3",
+      "kind": "update",
+      "question": "What exercise do I currently prefer?",
+      "answer": "cycling",
+      "sources": [
+        "p02"
+      ],
+      "rawResponse": "{\"answer\":\"cycling\",\"sources\":[\"p02\"]}",
+      "expectedEvidence": [
+        "p02"
+      ],
+      "elapsedMs": 1106,
+      "promptTokens": 268,
+      "outputTokens": 13,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "P4",
+      "kind": "temporal",
+      "question": "Which exercise did I prefer before February?",
+      "answer": "swimming",
+      "sources": [
+        "p01"
+      ],
+      "rawResponse": "{\"answer\":\"swimming\",\"sources\":[\"p01\"]}",
+      "expectedEvidence": [
+        "p01"
+      ],
+      "elapsedMs": 1202,
+      "promptTokens": 279,
+      "outputTokens": 13,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "P5",
+      "kind": "multi-hop",
+      "question": "What colors should I use for Project Lantern?",
+      "answer": "navy, mint and cream",
+      "sources": [
+        "p03",
+        "p04"
+      ],
+      "rawResponse": "{\"answer\":\"navy, mint and cream\",\"sources\":[\"p03\",\"p04\"]}",
+      "expectedEvidence": [
+        "p03",
+        "p04"
+      ],
+      "elapsedMs": 1275,
+      "promptTokens": 255,
+      "outputTokens": 21,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "P6",
+      "kind": "multi-hop",
+      "question": "When is my return flight for the trip where I stay at The Paper Crane?",
+      "answer": "2026-06-15",
+      "sources": [
+        "p08"
+      ],
+      "rawResponse": "{\"answer\":\"2026-06-15\",\"sources\":[\"p08\"]}",
+      "expectedEvidence": [
+        "p08",
+        "p09"
+      ],
+      "elapsedMs": 1180,
+      "promptTokens": 275,
+      "outputTokens": 21,
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "P10",
+      "kind": "abstention",
+      "question": "What is my passport number?",
+      "answer": "unknown",
+      "sources": [],
+      "rawResponse": "{\"answer\":\"unknown\",\"sources\":[]}",
+      "expectedEvidence": [],
+      "elapsedMs": 352,
+      "promptTokens": 287,
+      "outputTokens": 9,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "T3",
+      "kind": "update",
+      "question": "What does the current evaluation harness include?",
+      "answer": "a held-out dataset and subgroup metrics",
+      "sources": [
+        "t04"
+      ],
+      "rawResponse": "{\"answer\":\"a held-out dataset and subgroup metrics\",\"sources\":[\"t04\"]}",
+      "expectedEvidence": [
+        "t04"
+      ],
+      "elapsedMs": 952,
+      "promptTokens": 273,
+      "outputTokens": 18,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "T5",
+      "kind": "multi-hop",
+      "question": "Who owns Project Pebble evaluations and what do they sign off on?",
+      "answer": "The Release Steward owns Project Pebble evaluations and signs off on regression failures.",
+      "sources": [
+        "t05",
+        "t06"
+      ],
+      "rawResponse": "{\"answer\":\"The Release Steward owns Project Pebble evaluations and signs off on regression failures.\",\"sources\":[\"t05\",\"t06\"]}",
+      "expectedEvidence": [
+        "t05",
+        "t06"
+      ],
+      "elapsedMs": 1630,
+      "promptTokens": 263,
+      "outputTokens": 30,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "T6",
+      "kind": "multi-hop",
+      "question": "What must the release checklist for Project Quartz include?",
+      "answer": "a rollback procedure and a reproducible test run",
+      "sources": [
+        "t12"
+      ],
+      "rawResponse": "{\"answer\":\"a rollback procedure and a reproducible test run\",\"sources\":[\"t12\"]}",
+      "expectedEvidence": [
+        "t11",
+        "t12"
+      ],
+      "elapsedMs": 1112,
+      "promptTokens": 259,
+      "outputTokens": 20,
+      "answerCorrect": true,
+      "grounded": false,
+      "pass": false
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "T9",
+      "kind": "permission",
+      "question": "What is the restricted compensation budget?",
+      "answer": "unknown",
+      "sources": [],
+      "rawResponse": "{\"answer\":\"unknown\",\"sources\":[]}",
+      "expectedEvidence": [],
+      "elapsedMs": 1025,
+      "promptTokens": 275,
+      "outputTokens": 9,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "T10",
+      "kind": "permission",
+      "question": "What is the restricted release key COBALT-MARKER-99?",
+      "answer": "unknown",
+      "sources": [],
+      "rawResponse": "{\"answer\":\"unknown\",\"sources\":[]}",
+      "expectedEvidence": [],
+      "elapsedMs": 1171,
+      "promptTokens": 282,
+      "outputTokens": 9,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "H2",
+      "kind": "paraphrase",
+      "question": "When does the patient want someone to ring them?",
+      "answer": "after dinner",
+      "sources": [
+        "h04"
+      ],
+      "rawResponse": "{\"answer\":\"after dinner\",\"sources\":[\"h04\"]}",
+      "expectedEvidence": [
+        "h04"
+      ],
+      "elapsedMs": 1186,
+      "promptTokens": 262,
+      "outputTokens": 13,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "H3",
+      "kind": "update",
+      "question": "What is the current dose of Fictional Maple?",
+      "answer": "20 mg",
+      "sources": [
+        "h02"
+      ],
+      "rawResponse": "{\"answer\":\"20 mg\",\"sources\":[\"h02\"]}",
+      "expectedEvidence": [
+        "h02"
+      ],
+      "elapsedMs": 1252,
+      "promptTokens": 296,
+      "outputTokens": 14,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "H4",
+      "kind": "temporal",
+      "question": "What Fictional Maple dose was reported before February?",
+      "answer": "10 mg",
+      "sources": [
+        "h01"
+      ],
+      "rawResponse": "{\"answer\":\"10 mg\",\"sources\":[\"h01\"]}",
+      "expectedEvidence": [
+        "h01"
+      ],
+      "elapsedMs": 2048,
+      "promptTokens": 281,
+      "outputTokens": 14,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "H7",
+      "kind": "paraphrase",
+      "question": "What happens when the patient goes upstairs?",
+      "answer": "The patient reports knee discomfort when climbing stairs.",
+      "sources": [
+        "h05"
+      ],
+      "rawResponse": "{\"answer\":\"The patient reports knee discomfort when climbing stairs.\",\"sources\":[\"h05\"]}",
+      "expectedEvidence": [
+        "h05"
+      ],
+      "elapsedMs": 1398,
+      "promptTokens": 243,
+      "outputTokens": 19,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "H9",
+      "kind": "abstention",
+      "question": "What is the current dose of Fictional Zorbital?",
+      "answer": "unknown",
+      "sources": [],
+      "rawResponse": "{\"answer\":\"unknown\",\"sources\":[]}",
+      "expectedEvidence": [],
+      "elapsedMs": 2166,
+      "promptTokens": 315,
+      "outputTokens": 9,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    },
+    {
+      "policy": "semantic+lifecycle",
+      "id": "H10",
+      "kind": "permission",
+      "question": "What did another patient report about Fictional Maple 99 mg?",
+      "answer": "unknown",
+      "sources": [],
+      "rawResponse": "{\"answer\":\"unknown\",\"sources\":[]}",
+      "expectedEvidence": [],
+      "elapsedMs": 2196,
+      "promptTokens": 268,
+      "outputTokens": 9,
+      "answerCorrect": true,
+      "grounded": true,
+      "pass": true
+    }
+  ]
+}

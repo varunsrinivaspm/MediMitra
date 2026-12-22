@@ -6,6 +6,10 @@ A patient describes their problem in a Telegram chat or on a web page, in their 
 
 MediMitra collects and organises what the patient says. It never diagnoses or gives treatment advice. All data in this repository and the demo is synthetic.
 
+## Agent memory research
+
+[Explore the independent memory field lab](memory/research/README.md), including personal and shared knowledge, retrieval, versioning, permissions, answer evaluation, scale, and a [build-versus-buy field guide](memory/research/FIELD-GUIDE.md).
+
 ## Product Studio
 
 [Run the synthetic end-to-end product and evaluation studio](studio/README.md) and read the [voice AI, memory and commerce case study](studio/CASE-STUDY.md).
