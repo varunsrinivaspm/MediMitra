@@ -83,3 +83,16 @@ test('structured corrected doses match concatenated ASR medication names and ret
     assert.notEqual(uncorrected.assessment,'match')
   } finally {store.close()}
 })
+
+
+test('generic dose query includes older unstructured dose reports and asks clarification',()=>{
+  const store=openStore(':memory:');
+  try{
+    const save=(text,key,extra={})=>store.append(actor,{patientId:'patient-a',text,requestKey:key,...extra});
+    save('Patient reports Fictional Cedar 25 mg.','legacy');
+    save('Patient reports Fictional Example Med 20 mg.','structured',{encounterId:'visit',factKey:'medication-dose:example-med',factValue:'20 mg'});
+    const result=store.search(actor,{patientId:'patient-a',query:'current dose'});
+    assert.equal(result.assessment,'clarification_needed');
+    assert.equal(result.entries.length,2);
+  }finally{store.close();}
+});

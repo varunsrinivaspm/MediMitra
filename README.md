@@ -6,6 +6,10 @@ A patient describes their problem in a Telegram chat or on a web page, in their 
 
 MediMitra collects and organises what the patient says. It never diagnoses or gives treatment advice. All data in this repository and the demo is synthetic.
 
+## Product Studio
+
+[Run the synthetic end-to-end product and evaluation studio](studio/README.md) and read the [voice AI, memory and commerce case study](studio/CASE-STUDY.md).
+
 ## Demo video
 
 https://github.com/user-attachments/assets/ac5850ea-f4af-4a38-bf07-f41e595209e9

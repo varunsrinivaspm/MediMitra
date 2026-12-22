@@ -29,6 +29,9 @@ export function rankEntries(rows, query, limit) {
     const tokens = words(row.body);
     const dateTerms=queryDates.length ? [...words(row.recordedOn||row.created_at),...words(row.effective_on||'')] : [];
     const matches = new Set([...tokens,...dateTerms]);
+    if(/\b\d+(?:\.\d+)?\s*(?:mg|milligrams?)\b/i.test(row.body)) {
+      for(const term of ['dose','doses','dosage'])matches.add(term);
+    }
     if(row.fact_key?.startsWith('medication-dose:')) {
       const name=words(row.fact_key.slice('medication-dose:'.length));
       for(const token of ['dose','doses',...name,name.join('')])matches.add(token);
