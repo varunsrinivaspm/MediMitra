@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const media = require('./patient-media');
+const {patientDate}=require('../memory/dates.cjs');
 // Telegram patient channel (long polling, no public URL needed).
 // Runs the same intake as the web chat by calling this server's own routes
 // (/ai/*, /voice/*, /clinic/*), so fixtures, proxying and logs are shared.
@@ -37,6 +38,8 @@ function start({ port, aiEnabled }) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) return null;
   const local = `http://127.0.0.1:${port}`;
+  const allowedChat=process.env.TELEGRAM_ALLOWED_CHAT_ID;
+  const chatAllowed=id=>!allowedChat||String(id)===allowedChat;
   const tg = (method, body, timeoutMs) => telegram(token, method, body, timeoutMs);
   const sessions = new Map(); // chatId -> Session
   const firstNames = new Map(); // chatId -> Telegram first name, for the doctor's post-visit calls
@@ -68,6 +71,7 @@ function start({ port, aiEnabled }) {
   async function handleUpdate(u) {
     if (u.message && u.message.chat && u.message.chat.type === 'private') {
       const chatId = u.message.chat.id;
+      if(!chatAllowed(chatId))return;
       const text = (u.message.text || '').trim();
       const c = u.message.contact;
       if (c && sessions.has(chatId)) {
@@ -89,6 +93,7 @@ function start({ port, aiEnabled }) {
     } else if (u.callback_query) {
       const q = u.callback_query;
       const chatId = q.message && q.message.chat.id;
+      if(!chatAllowed(chatId)||q.message?.chat?.type!=='private')return;
       tg('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
       const s = sessions.get(chatId);
       if (s) s.onButton(q.data, q.message.message_id);
@@ -241,6 +246,7 @@ function start({ port, aiEnabled }) {
     const cur = sessions.get(chatId);
     if (text === '/start' || text === '/restart' || text === '/new') { startSession(chatId); return; }
     if (text === '/record') { await showRecord(chatId); return; }
+    if (text === '/memory' || text.startsWith('/memory ')) { await showMemory(chatId,text.slice('/memory'.length).trim()); return; }
     if (!cur || cur.finished) {
       const s = startSession(chatId);
       if (!fromVoice) return; // greeting asks for the concern
@@ -301,6 +307,19 @@ function start({ port, aiEnabled }) {
   }
 
   const when = (iso) => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+  async function showMemory(chatId,query) {
+    try {
+      const {memoryClient}=await import('../memory/client.js');
+      const memory=memoryClient({url:process.env.MEMORY_URL,token:process.env.TELEGRAM_MEMORY_TOKEN||process.env.MEMORY_TOKEN,patientId:patientIdFor(chatId)});
+      const data=query?await memory.search(query):await memory.context();
+      const entries=data.entries.slice(0,15);
+      const result=entries.map(e=>`Recorded ${e.recordedOn||patientDate(e.createdAt)}${e.effectiveOn?' · Effective '+e.effectiveOn:''} · ${e.kind==='doctor_note'?'Clinician note':'Patient report'}${e.superseded?' (corrected, historical)':''}: ${e.text}`).join('\n\n');
+      const guidance=data.assessment==='clarification_needed'&&entries.length?'\n\nSeveral reports match. Try /memory followed by a specific topic.'
+        :data.assessment==='partial_match'&&entries.length?'\n\nOnly partial matches found. Try a more specific topic.':'';
+      await say(chatId,(result+guidance).slice(0,4000)||'No matching memories.');
+    }catch{await say(chatId,'Memory is unavailable. Try again later.');}
+  }
 
   // The same shared record the doctor sees, read back for the patient.
   async function showRecord(chatId) {

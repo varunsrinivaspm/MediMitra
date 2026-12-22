@@ -1,0 +1,53 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {createApp} = require('../server');
+const {mkdtempSync,rmSync} = require('node:fs');
+const {join} = require('node:path');
+const {tmpdir} = require('node:os');
+
+test('Telegram memory loads at call start, search and correction stay patient-scoped across calls', async t => {
+  const {createMemoryServer,demoCredentials} = await import('../../memory/server.js');
+  const {memoryClient} = await import('../../memory/client.js');
+  const dir = mkdtempSync(join(tmpdir(),'voice-memory-'));
+  const memoryService = createMemoryServer({path:join(dir,'memory.sqlite'),credentials:demoCredentials});
+  await new Promise(resolve=>memoryService.server.listen(0,'127.0.0.1',resolve));
+  const url = 'http://127.0.0.1:'+memoryService.server.address().port;
+  const patientId = 'tg-1234567890abcdef';
+  const old = await memoryClient({url,token:'demo-telegram-token',patientId}).update('earlier','Patient reports taking ExampleMed 10 mg.','previous');
+  const other = await memoryClient({url,token:'demo-telegram-token',patientId:'tg-abcdef1234567890'}).update('other','Secret other patient ExampleMed 99 mg.','other');
+  const calls=[];
+  const env={VOICE_MODE:'live',VOICE_MEMORY:'1',BOLNA_API_KEY:'fake',BOLNA_API_URL:'https://example.test',BOLNA_INTAKE_AGENT_ID:'test',BOLNA_BRIEFING_AGENT_ID:'test',TEST_PATIENT_PHONE:'+911111111111',TEST_DOCTOR_PHONE:'+911111111111'};
+  const app=createApp({env,memory:Promise.resolve(memoryClient({url,token:'demo-voice-token',patientId:'demo-patient'})),log:{log(){},error(){}},fetcher:async (url,options)=>{
+    calls.push(JSON.parse(options.body));
+    return new Response(JSON.stringify({execution_id:'execution-'+calls.length}));
+  }});
+  const server=await new Promise(resolve=>{const s=app.listen(0,'127.0.0.1',()=>resolve(s));});
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await new Promise(resolve=>memoryService.server.close(resolve));memoryService.close();rmSync(dir,{recursive:true,force:true});});
+  async function post(path,body){const r=await fetch('http://127.0.0.1:'+server.address().port+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return {status:r.status,data:await r.json()};}
+  const intake={patientId,intakeId:'first',concern:'Memory test',language:'en',consent:true};
+  assert.equal((await post('/intakes',intake)).status,202);
+  assert.match(calls[0].user_data.patient_profile,/10 mg/);
+  assert.equal(calls[0].user_data.call_date,require('../../memory/dates.cjs').patientDate());
+  assert.doesNotMatch(calls[0].user_data.patient_profile,/99 mg/);
+  const session={intake_id:'first',memory_session:calls[0].user_data.memory_session};
+  assert.equal((await post('/tools/search-memory',{...session,memory_session:'wrong',query:'ExampleMed'})).status,401);
+  const search=await post('/tools/search-memory',{...session,query:'ExampleMed'});
+  assert.deepEqual(search.data.entries.map(e=>e.entryId),[old.entryId]);
+  assert.equal((await post('/tools/save-memory',{...session,text:'ExampleMed 20 mg',supersedes:other.entryId})).status,503);
+  const correction={...session,text:'Patient reports taking ExampleMed 20 mg.',supersedes:old.entryId};
+  const first=await post('/tools/save-memory',correction);
+  assert.equal(first.status,200);
+  assert.equal((await post('/tools/save-memory',correction)).data.entry.entryId,first.data.entry.entryId);
+  const results=(await post('/tools/search-memory',{...session,query:'ExampleMed'})).data.entries;
+  assert.equal(results[0].entryId, first.data.entry.entryId);
+  assert.equal(results.find(e=>e.entryId===old.entryId).superseded,true);
+  assert.equal((await post('/intakes',{...intake,intakeId:'second'})).status,202);
+  assert.match(calls[1].user_data.patient_profile,/20 mg/);
+  assert.doesNotMatch(calls[1].user_data.patient_profile,/10 mg|99 mg/);
+  const returningSession={intake_id:'second',memory_session:calls[1].user_data.memory_session};
+  const dated=await post('/tools/save-memory',{...returningSession,text:'Patient reports ExampleMed 30 mg as of this call on 2000-01-01.',supersedes:first.data.entry.entryId,effective_date:'today'});
+  assert.equal(dated.status,200);
+  assert.match(dated.data.entry.text,new RegExp(require('../../memory/dates.cjs').patientDate()));
+  assert.doesNotMatch(dated.data.entry.text,/2000-01-01/);
+});

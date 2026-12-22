@@ -97,3 +97,14 @@ dialog label{font-size:13px;font-weight:650;display:grid;gap:5px}
 .visit-calls button:disabled{opacity:.55;cursor:wait}
 .visit-calls .note-actions{margin-top:14px}
 .detail-panel .muted{overflow-wrap:anywhere}
+
+.history-toggle{display:flex;align-items:center;gap:6px;font-size:12px;margin:8px 0}.corrected-entry{background:#fbf8f0;border-left:3px solid #c49644}
+
+.followup-form{display:grid;gap:12px}
+.followup-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+.followup-field{display:grid;gap:5px;font-size:13px;font-weight:650;min-width:0}
+.followup-field input,.followup-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px;background:white;font:inherit}
+.followup-confirm{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.5}
+.followup-confirm input{margin-top:3px;flex-shrink:0}
+.followup-form .primary{justify-self:start}
+.followup-form .feedback:empty{display:none}

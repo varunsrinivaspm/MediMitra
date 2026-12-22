@@ -73,6 +73,7 @@ function scheduledCalls({
         details: [ctx.summary, ctx.history].filter(Boolean).join('. ').slice(0, 2000),
         language: ctx.language || env.CALLBACK_LANGUAGE || 'hi',
         patient_name: rec.name || '',
+        ...(ctx.memory_session ? {memory_session:ctx.memory_session,patient_profile:ctx.patient_profile,call_date:ctx.call_date} : {}),
         scheduled_for: new Date(rec.startsAt).toLocaleString('en-IN', { timeZone: zone }),
       };
       if (!live) {

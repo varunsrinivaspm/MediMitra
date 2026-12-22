@@ -635,3 +635,56 @@ test('FOLLOWUP_DAY_MINUTES shortens the follow-up for demos', async (t) => {
   assert.equal(posted[0].url, 'http://memory.test/v1/followups');
   assert.equal(Date.parse(posted[0].body.dueAt), 1_000_000 + 3 * 2 * 60000, '3 days x 2 minutes');
 });
+
+test('concurrent identical intake submissions place one call, and competing patient scope is rejected',async t=>{
+  const f=fakes();
+  let release;const blocked=new Promise(resolve=>{release=resolve});
+  const memory=Promise.resolve({forPatient:()=>({update:()=>blocked})});
+  const {send}=await start(t,{env:liveEnv,fetcher:f.fetcher,memory});
+  const payload={...intake,patientId:'demo-a'};
+  const first=send('POST','/intakes',payload);
+  await new Promise(resolve=>setTimeout(resolve,10));
+  const second=send('POST','/intakes',payload);
+  const foreign=await send('POST','/intakes',{...payload,patientId:'demo-b'});
+  assert.equal(foreign.status,409);release();
+  assert.equal((await first).status,202);assert.equal((await second).status,202);
+  assert.equal(f.calls.filter(c=>c.url===BOLNA+'/call').length,1);
+});
+
+test('an uncertain provider response does not re-dial on retry or after journal restart',async t=>{
+  const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'medimitra-intake-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const env={...liveEnv,VOICE_INTAKE_STATE_FILE:path.join(dir,'intakes.json')};
+  const f=fakes();f.state.unreachable=true;
+  const first=await start(t,{env,fetcher:f.fetcher});
+  assert.deepEqual((await first.send('POST','/intakes',intake)).data,{error:'call_status_unknown'});
+  f.state.unreachable=false;
+  const restarted=await start(t,{env,fetcher:f.fetcher});
+  assert.deepEqual((await restarted.send('POST','/intakes',intake)).data,{error:'call_status_unknown'});
+  assert.equal(f.calls.filter(c=>c.url===BOLNA+'/call').length,1);
+});
+
+test('pending call and hashed memory session survive service restart; summary retry is durable',async t=>{
+  const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'medimitra-intake-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,'intakes.json');const env={...liveEnv,VOICE_MEMORY:'1',VOICE_INTAKE_STATE_FILE:file};
+  const f=fakes();let failSummary=true;const saved=[];
+  const scoped={profile:async()=>({sections:{}}),search:async()=>({entries:[],assessment:'no_match'}),update:async(id,text,key)=>{if(key.startsWith('call-')&&failSummary)throw Error('temporary');saved.push({id,key,text});return {}}};
+  const memory=Promise.resolve({forPatient:()=>scoped});
+  const first=await start(t,{env,fetcher:f.fetcher,memory});
+  assert.equal((await first.send('POST','/intakes',{...intake,patientId:'demo-a',channel:'telegram'})).status,202);
+  const call=f.calls.find(c=>c.url===BOLNA+'/call');const token=call.body.user_data.memory_session;
+  assert.ok(token);assert.equal(fs.readFileSync(file,'utf8').includes(token),false);
+  const restarted=await start(t,{env,fetcher:f.fetcher,memory});
+  assert.equal((await restarted.send('POST','/tools/search-memory',{intake_id:'i1',memory_session:token,query:'knee'})).status,200);
+  assert.equal((await restarted.send('POST','/tools/search-memory',{intake_id:'i1',memory_session:'wrong',query:'knee'})).status,401);
+  Object.assign(f.executions.get('exec-1'),{status:'completed',summary:'Patient reports knee pain.'});
+  assert.equal((await restarted.send('GET','/intakes/i1')).data.status,'complete');
+  assert.equal(JSON.parse(fs.readFileSync(file)).records[0].summaryPending,true);
+  failSummary=false;
+  const afterFailure=await start(t,{env,fetcher:f.fetcher,memory});
+  assert.equal((await afterFailure.send('GET','/intakes/i1')).data.status,'complete');
+  assert.equal(saved.filter(x=>x.key.startsWith('call-')).length,1);
+  assert.equal(JSON.parse(fs.readFileSync(file)).records[0].summaryPending,false);
+  assert.equal(f.calls.filter(c=>c.url===BOLNA+'/call').length,1);
+});

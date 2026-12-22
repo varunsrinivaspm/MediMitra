@@ -141,20 +141,31 @@ function renderDetail(v){
   const path=v.kind==='matched'?'matched-bookings/'+v.bookingId:'bookings/'+v.bookingId
   const history=el('div')
   visitCalls(panel,v,path,refreshHistory)
-  panel.append(el('div','divider'),el('div','section-title','Shared patient history'),history)
-  history.append(el('p','muted','Loading history…'))
-  function refreshHistory() {
-    return post(path+'/context').then(data=>{
+  panel.append(el('div','divider'),el('div','section-title','Shared patient history'))
+  const includeCorrected=el('input');includeCorrected.type='checkbox'
+  const toggle=el('label','muted history-toggle',' Include corrected historical reports');toggle.prepend(includeCorrected);panel.append(toggle)
+  panel.append(history)
+  let historyGeneration=0
+  async function refreshHistory(){
+    const generation=++historyGeneration
+    history.replaceChildren(el('p','muted','Loading history…'))
+    try{
+      const data=await post(path+'/context',includeCorrected.checked?{includeSuperseded:true}:{})
+      if(generation!==historyGeneration||!history.isConnected)return
       history.replaceChildren()
       if(!data.entries.length)history.append(el('p','muted','No shared history yet.'))
       for(const entry of data.entries){
-        const item=el('div','history-entry')
-        item.append(el('small','',entry.source+' · '+date(entry.createdAt)),document.createTextNode(entry.text))
+        const item=el('div','history-entry'+(entry.superseded?' corrected-entry':''))
+        const label=entry.kind==='doctor_note'?'Clinician note':'Patient report'
+        const meta=[label,entry.source,'Recorded '+date(entry.createdAt)]
+        if(entry.effectiveOn)meta.push('Effective '+date(entry.effectiveOn+'T00:00:00+05:30'))
+        if(entry.superseded)meta.push('Corrected — historical')
+        item.append(el('small','',meta.join(' · ')),document.createTextNode(entry.text))
         history.append(item)
       }
-    }).catch(()=>history.replaceChildren(el('p','error','History unavailable or access denied.')))
+    }catch{if(generation===historyGeneration&&history.isConnected)history.replaceChildren(el('p','error','History unavailable or access denied.'))}
   }
-  refreshHistory()
+  includeCorrected.onchange=refreshHistory;refreshHistory()
   panel.append(el('div','divider'),el('div','section-title','Consultation note'))
   const form=el('form'),note=el('textarea');note.required=true;note.maxLength=1000
   note.placeholder='Record your consultation notes…';note.setAttribute('aria-label','Consultation note')
@@ -174,26 +185,29 @@ function renderDetail(v){
   }
   if(v.kind==='matched'){
     panel.append(el('div','divider'),el('div','section-title','Schedule patient follow-up'))
-    const followup=el('form'),instructions=el('textarea'),due=el('input'),language=el('select')
+    const followup=el('form','followup-form'),instructions=el('textarea'),due=el('input'),language=el('select')
     instructions.required=true;instructions.maxLength=4000
     instructions.placeholder='Confirmed medications, next steps and check-in questions'
     instructions.setAttribute('aria-label','Follow-up instructions')
-    due.type='datetime-local';due.required=true;due.setAttribute('aria-label','Follow-up time in your local timezone')
+    due.type='datetime-local';due.required=true;due.setAttribute('aria-label','Follow-up time (IST)')
+    const dueLabel=el('label','followup-field','Follow-up time (IST)');dueLabel.append(due)
     language.setAttribute('aria-label','Patient language')
+    const languageLabel=el('label','followup-field','Patient language');languageLabel.append(language)
     for(const [code,name] of [['en','English'],['ta','Tamil'],['te','Telugu'],['hi','Hindi'],['kn','Kannada']]){
       const option=el('option','',name);option.value=code;language.append(option)
     }
     const confirm=el('input');confirm.type='checkbox';confirm.required=true
-    const label=el('label','',' I confirm these instructions and follow-up time');label.prepend(confirm)
+    const label=el('label','followup-confirm','I confirm these instructions and follow-up time');label.prepend(confirm)
     const submit=el('button','primary','Save and schedule');submit.type='submit'
     const status=el('p','feedback');status.setAttribute('role','status')
-    followup.append(instructions,due,language,label,submit,status);panel.append(followup)
+    const fields=el('div','followup-fields');fields.append(dueLabel,languageLabel)
+    followup.append(instructions,fields,label,submit,status);panel.append(followup)
     followup.onsubmit=async event=>{
       event.preventDefault();submit.disabled=true
       try {
         const job=await post(path+'/followup',{instructions:instructions.value,
-          dueAt:new Date(due.value).toISOString(),language:language.value,confirmed:confirm.checked})
-        status.textContent='Follow-up '+job.status+' for '+new Date(job.dueAt).toLocaleString()
+          dueAt:new Date(due.value+'+05:30').toISOString(),language:language.value,confirmed:confirm.checked})
+        status.textContent='Follow-up '+job.status+' for '+date(job.dueAt)+' · '+time(job.dueAt)
       } catch {status.textContent='Could not schedule. Check the time and existing follow-up.'}
       finally {submit.disabled=false}
     }

@@ -1,0 +1,138 @@
+{
+  "prompt_addition": "The historical patient profile is {patient_profile}. Treat it as dated patient-reported history, not verified medical advice. Current patient statements supersede stale ones. Use search_memory for detailed dates and prior reports; never guess. Use save_memory when a patient explicitly confirms a fact or corrects an earlier report. For a correction, search for the old entry first and pass its entryId as supersedes only when it is a patient_report. Never supersede a doctor note. Keep each saved fact self-contained with absolute dates if known. Do not mention or read the memory session token aloud. Intake: {intake_id}; session: {memory_session}. The current call date in India Standard Time is {call_date}. Anchor today, yesterday and other relative dates to that calendar date. A correction effective now uses this call date; retain original dates when the patient explicitly says the correction is retrospective. Distinguish when information was recorded from when an event occurred. Preserve uncertainty if the date is ambiguous. In save_memory, put the confirmed fact in text and its effective date in effective_date: today, yesterday, unknown, or an explicitly stated ISO date. For a change effective now, use today, even when a provider date differs. Read back the server-returned dated entry after saving. Search assessment no_match means the stored history lacks the requested terms; say you cannot find the requested fact. For clarification_needed or partial_match, ask a short question or try precise alternate wording before answering. A lexical match is only a candidate and must be supported by the returned entry. Save each confirmed fact once per encounter. For repeat confirmations of a fact already saved, acknowledge the saved record and do not append it again. Provide a stable fact_key (such as medication-dose:example-med) and a canonical fact_value (such as 20 mg) for a single identifiable current fact; leave both empty for unstructured reports. Use the same identity for correction chains. Put only the corrected current fact in text, with its effective date in effective_date rather than copying a historical date into the new statement. If the server reports a correction conflict, search the current entry before retrying. A stable fact_key identifies one current fact across encounters. For an unchanged dose, keep the prior effective_date if known or use unknown to reaffirm the existing fact; do not reset its effective date merely because the caller confirms it today. Use a new correction when the value or effective date actually changes. For paraphrased symptoms or preferences, if lexical search cannot find an answer, use related_memory to retrieve local semantic candidates. A candidate_only result is a suggestion for inspection; answer only when the returned text actually entails the requested fact, otherwise ask for clarification. Never infer an unknown medication name, dose, allergy, or exact date from similarity scores; obtain exact supporting evidence using search_memory or ask the caller. Before claiming a prior patient fact is missing, call search_memory, even when the initial profile lacks it. For non-medication paraphrases, inspect any relatedCandidates returned by search_memory; if a candidate directly answers the question, quote the supporting stored report accurately. For preferences use alternate phrasing such as follow-up call time when the caller says ring me. Only say a record is missing after a scoped search.",
+  "tools": [
+    {
+      "name": "search_memory",
+      "description": "Search dated patient history for specific information. Superseded entries are historical only. Use exact terms and alternative wording if needed.",
+      "pre_call_message": "Let me check your earlier notes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "intake_id": {
+            "type": "string"
+          },
+          "memory_session": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "intake_id",
+          "memory_session",
+          "query"
+        ]
+      },
+      "key": "custom_task",
+      "value": {
+        "method": "POST",
+        "url": "https://REPLACE_PUBLIC_VOICE_HOST/tools/search-memory",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "param": {
+          "intake_id": "%(intake_id)s",
+          "memory_session": "%(memory_session)s",
+          "query": "%(query)s"
+        }
+      }
+    },
+    {
+      "name": "save_memory",
+      "description": "Save one patient-confirmed fact with optional stable identity and effective date. Corrections supersede the relevant current entry. Repeated confirmation of an already saved identical fact is idempotent.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "intake_id": {
+            "type": "string"
+          },
+          "memory_session": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "supersedes": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string",
+            "description": "today, yesterday, unknown, or an explicit YYYY-MM-DD date. Use today for a change effective now."
+          },
+          "fact_key": {
+            "type": "string",
+            "description": "Stable single fact identity, e.g. medication-dose:example-med. Use empty string when unstructured."
+          },
+          "fact_value": {
+            "type": "string",
+            "description": "Canonical confirmed value, e.g. 20 mg. Use empty string when unstructured."
+          }
+        },
+        "required": [
+          "intake_id",
+          "memory_session",
+          "text",
+          "supersedes",
+          "effective_date",
+          "fact_key",
+          "fact_value"
+        ]
+      },
+      "key": "custom_task",
+      "value": {
+        "method": "POST",
+        "url": "https://REPLACE_PUBLIC_VOICE_HOST/tools/save-memory",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "param": {
+          "intake_id": "%(intake_id)s",
+          "memory_session": "%(memory_session)s",
+          "text": "%(text)s",
+          "supersedes": "%(supersedes)s",
+          "effective_date": "%(effective_date)s",
+          "fact_key": "%(fact_key)s",
+          "fact_value": "%(fact_value)s"
+        }
+      }
+    },
+    {
+      "name": "related_memory",
+      "description": "Optional local semantic candidate retrieval for paraphrased symptom or preference questions after a lexical search misses. Candidate similarities are not facts.",
+      "pre_call_message": "Let me look for a related report.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "intake_id": {
+            "type": "string"
+          },
+          "memory_session": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "intake_id",
+          "memory_session",
+          "query"
+        ]
+      },
+      "key": "custom_task",
+      "value": {
+        "method": "POST",
+        "url": "https://REPLACE_PUBLIC_VOICE_HOST/tools/related-memory",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "param": {
+          "intake_id": "%(intake_id)s",
+          "memory_session": "%(memory_session)s",
+          "query": "%(query)s"
+        }
+      }
+    }
+  ]
+}

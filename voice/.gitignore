@@ -5,3 +5,6 @@ node_modules/
 .bolna-imports/
 .briefings*.json*
 .debriefs*.json*
+
+# Private live-test state and tooling
+.personal-test/

@@ -120,7 +120,12 @@ export function clinic({now=Date.now, slots=calendar(now()), schedule=setTimeout
         if(!b) return error(404,'booking_missing')
         const bearer=req.headers.authorization?.match(/^Bearer (.+)$/)?.[1]
         if(!bearer) return error(401,'doctor_credential_required')
-        try { return reply(200,await (b.patientId?memory.forPatient(b.patientId):memory).doctorContext(bearer)) }
+        let raw=''
+        for await(const chunk of req){raw+=chunk;if(raw.length>1000)return error(400,'invalid_body')}
+        let input={}
+        try {if(raw)input=JSON.parse(raw)}catch{return error(400,'invalid_json')}
+        if(!input||Object.keys(input).some(key=>key!=='includeSuperseded')||(input.includeSuperseded!==undefined&&typeof input.includeSuperseded!=='boolean'))return error(400,'invalid_input')
+        try { return reply(200,await (b.patientId?memory.forPatient(b.patientId):memory).doctorContext(bearer,input)) }
         catch { return error(403,'doctor_access_denied') }
       }
       // Confirmed intake summaries, booked or not, for the doctor page.

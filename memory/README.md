@@ -128,3 +128,25 @@ HTTPS deployment. Replace the process-local call/booking correlation with
 durable records. Review applicable health-data requirements and provider
 agreements before handling real data. For multi-instance deployment, move
 the store to a managed transactional database such as PostgreSQL.
+
+## Experimental patient-memory retrieval
+
+The synthetic profile and retrieval endpoints are patient-scoped and require
+an existing authorized memory credential. `POST /v1/profile` returns the
+bounded active patient profile, while `POST /v1/search` accepts a query and
+returns ranked reports, recorded/effective dates, correction status and its
+retrieval assessment. Structured facts can carry a stable `factKey`, `factValue`
+and `effectiveOn`; explicit corrections preserve the superseded report and
+repeat confirmations preserve provenance without duplicating the active fact.
+
+Optional `MEMORY_SEMANTIC=1` enables a local Ollama `nomic-embed-text:v1.5`
+index and `POST /v1/related` for candidate-only related reports. Exact dose,
+allergy and date queries use direct evidence. The experimental finalized turn
+store retains raw transcripts and separate unverified, quote-backed candidates.
+Only explicit confirmed report operations modify the active chart.
+
+Run `node memory/evaluation/benchmark.js` for the synthetic lexical retrieval
+and abstention benchmark. `memory/evaluation/strategies.js` and the extraction
+benchmarks additionally require local Ollama models. The results measure the
+small synthetic test sets and cannot establish medical accuracy. See the
+[voice memory experiment](../voice/README.md) for the optional Kokoro/Bolna lab.

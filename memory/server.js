@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createFollowups } from './followups.js'
 import { openStore, MemoryError } from './store.js'
+import { createSemanticService } from './semantic-service.js'
 import { createDoctorDiscovery, discoveryTool } from '../clinic/doctor-discovery.js'
 import { matchingTools } from '../clinic/doctor-matching.js'
 import { createMatchedBookings } from '../clinic/matched-bookings.js'
@@ -16,8 +17,8 @@ export const demoCredentials = [
 const equal = (a,b) => typeof a==='string' && typeof b==='string' && Buffer.byteLength(a)===Buffer.byteLength(b) &&
   timingSafeEqual(Buffer.from(a),Buffer.from(b))
 const string = {type:'string'}
-const contextSchema = {type:'object',properties:{patientId:string,encounterId:string,limit:{type:'integer',minimum:1,maximum:100}},required:['patientId'],additionalProperties:false}
-const updateSchema = {type:'object',properties:{patientId:string,encounterId:string,text:string,requestKey:string,supersedes:string},required:['patientId','text','requestKey'],additionalProperties:false}
+const contextSchema = {type:'object',properties:{patientId:string,encounterId:string,limit:{type:'integer',minimum:1,maximum:100},includeSuperseded:{type:'boolean'}},required:['patientId'],additionalProperties:false}
+const updateSchema = {type:'object',properties:{patientId:string,encounterId:string,text:string,requestKey:string,supersedes:string,factKey:string,factValue:string,effectiveOn:string},required:['patientId','text','requestKey'],additionalProperties:false}
 const tools = [
   ...matchingTools,
   discoveryTool,
@@ -40,12 +41,13 @@ function validate(args,schema) {
       (p.type==='boolean' && typeof v!=='boolean') || (p.enum && !p.enum.includes(v))) throw new MemoryError(400,'invalid_input')
   }
 }
-export function createMemoryServer({path,credentials,telegramSecret,telegramBindings={},telegramBotToken,telegramFetch=fetch,discovery=createDoctorDiscovery()}) {
+export function createMemoryServer({path,credentials,telegramSecret,telegramBindings={},telegramBotToken,telegramFetch=fetch,discovery=createDoctorDiscovery(),semanticEnabled=false,semanticEmbed}) {
   if (!Array.isArray(credentials) || !credentials.length || credentials.some(c=>!c.token || !c.id ||
     !['voice','telegram','intake','doctor'].includes(c.role) || !Array.isArray(c.patients)) ||
     new Set(credentials.map(c=>c.token)).size!==credentials.length ||
     new Set(credentials.map(c=>c.id)).size!==credentials.length) throw Error('Invalid memory credentials')
   const store=openStore(path)
+  const semantic=semanticEnabled?createSemanticService({store,embed:semanticEmbed}):null
   const followups=createFollowups(path)
   const bookings=createMatchedBookings(path)
   const matcher=bookings.matcher
@@ -92,7 +94,9 @@ export function createMemoryServer({path,credentials,telegramSecret,telegramBind
     if (name==='correct_memory' && !args.supersedes) throw new MemoryError(400,'invalid_input')
     if (name!=='correct_memory' && args.supersedes) throw new MemoryError(400,'use_correct_memory')
     const kind=name==='save_doctor_notes'?'doctor_note':name==='correct_memory'?args.kind:'patient_report'
-    return store.append(actor,{...args,kind})
+    const result=store.append(actor,{...args,kind})
+    semantic?.schedule(actor,args.patientId)
+    return result
   }
   const server=http.createServer(async(req,res)=>{
     const reply=(status,obj)=>{
@@ -100,13 +104,14 @@ export function createMemoryServer({path,credentials,telegramSecret,telegramBind
       res.end(obj===undefined?'':JSON.stringify(obj))
     }
     const actor=credentials.find(c=>equal(req.headers.authorization,'Bearer '+c.token))
-    async function body(){
+    async function body(allowEmpty=false){
       let size=0; const chunks=[]
       for await (const chunk of req) {
         size+=chunk.length
         if(size>32768) throw new MemoryError(413,'body_too_large')
         chunks.push(chunk)
       }
+      if(allowEmpty&&size===0)return {}
       try { return JSON.parse(Buffer.concat(chunks).toString()) } catch { throw new MemoryError(400,'invalid_json') }
     }
     try {
@@ -158,6 +163,33 @@ export function createMemoryServer({path,credentials,telegramSecret,telegramBind
           return reply(200,{jsonrpc:'2.0',id:rpc.id,result})
         } catch { return reply(200,{jsonrpc:'2.0',id:rpc.id,error:{code:-32603,message:'Internal error'}}) }
       }
+      if(req.method==='POST' && url.pathname==='/v1/voice-turns')
+        return reply(200,store.turns.snapshot(actor,await body()))
+      if(req.method==='POST' && url.pathname==='/v1/voice-turns/read')
+        return reply(200,store.turns.read(actor,await body()))
+      if(req.method==='POST' && url.pathname==='/v1/voice-turns/candidates')
+        return reply(200,store.turns.candidates(actor,await body()))
+      if(req.method==='POST' && url.pathname==='/v1/profile') {
+        const input=await body(),profile=store.profile(actor,input)
+        semantic?.schedule(actor,input.patientId)
+        return reply(200,profile)
+      }
+      if(req.method==='POST' && url.pathname==='/v1/related') {
+        if(!semantic)return reply(503,{error:'semantic_disabled'})
+        const input=await body()
+        if(typeof input?.query!=='string'||!input.query.trim()||input.query.length>500||(input.limit!==undefined&&(!Number.isInteger(input.limit)||input.limit<1||input.limit>15)))return reply(400,{error:'invalid_query'})
+        return reply(200,await semantic.related(actor,input))
+      }
+      if(req.method==='POST' && url.pathname==='/v1/fact-reaffirmations')
+        return reply(200,store.confirmations(actor,await body()))
+      if(req.method==='POST' && url.pathname==='/v1/revision')
+        return reply(200,store.revision(actor,await body()))
+      if(req.method==='POST' && url.pathname==='/v1/search')
+        return reply(200,store.search(actor,await body()))
+      if(req.method==='POST' && url.pathname==='/v1/corrections')
+        return reply(200,await invoke(actor,'correct_memory',await body()))
+      if(req.method==='POST' && url.pathname==='/v1/doctor-handoffs')
+        return reply(200,{entries:store.doctorHandoffs(actor)})
       if(req.method==='POST' && url.pathname==='/v1/patient-language') return reply(200,followups.preference(actor,await body()))
       if(req.method==='POST' && url.pathname==='/v1/followups') {
         const input=await body()
@@ -173,7 +205,11 @@ export function createMemoryServer({path,credentials,telegramSecret,telegramBind
         try {
           const booking=bookings.findForDoctor(actor,matchedRecord[1])
           if(matchedRecord[2]==='visit') return reply(200,doctorVisit(actor,booking))
-          if(matchedRecord[2]==='context') return reply(200,store.context(actor,{patientId:booking.patientId}))
+          if(matchedRecord[2]==='context') {
+            const input=await body(true)
+            if(!input||Object.keys(input).some(key=>key!=='includeSuperseded'))throw new MemoryError(400,'invalid_input')
+            return reply(200,store.context(actor,{patientId:booking.patientId,includeSuperseded:input.includeSuperseded??false}))
+          }
           if(matchedRecord[2]==='followup') {
             const input=await body()
             if(!input || input.confirmed!==true) throw new MemoryError(400,'confirmation_required')
@@ -211,7 +247,7 @@ export function createMemoryServer({path,credentials,telegramSecret,telegramBind
       return reply(404,{error:'not_found'})
     } catch(e) { return reply(e instanceof MemoryError?e.status:503,{error:e instanceof MemoryError?e.code:'unavailable'}) }
   })
-  return {server,close:()=>{bookings.close();followups.close();store.close()}}
+  return {server,close:()=>{semantic?.close();bookings.close();followups.close();store.close()}}
 }
 
 if(process.argv[1] && import.meta.url===new URL('file://'+process.argv[1]).href) {
@@ -220,7 +256,7 @@ if(process.argv[1] && import.meta.url===new URL('file://'+process.argv[1]).href)
   if(!demo && !config?.credentials) throw Error('Set MEMORY_CREDENTIALS_FILE with credentials or explicitly enable DEMO_MEMORY=1')
   const {server,close}=createMemoryServer({path:process.env.MEMORY_DB||'memory.sqlite',
     credentials:config?.credentials??(demo?demoCredentials:[]),telegramBindings:config?.telegramBindings,
-    telegramSecret:process.env.TELEGRAM_WEBHOOK_SECRET,telegramBotToken:process.env.TELEGRAM_BOT_TOKEN})
+    telegramSecret:process.env.TELEGRAM_WEBHOOK_SECRET,telegramBotToken:process.env.TELEGRAM_BOT_TOKEN,semanticEnabled:process.env.MEMORY_SEMANTIC==='1'})
   server.listen(Number(process.env.MEMORY_PORT||3003),'127.0.0.1',()=>console.log('[memory] listening on loopback'))
   for(const sig of ['SIGINT','SIGTERM']) process.on(sig,()=>server.close(()=>{close();process.exit(0)}))
 }

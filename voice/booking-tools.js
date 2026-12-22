@@ -18,7 +18,7 @@ function unknownList(v){
   return items.map(s=>String(s).trim().slice(0,200)).filter(s=>s && !/^(none|nothing|n\/?a|-)$/i.test(s)).slice(0,10);
 }
 
-module.exports=function bookingTools(app,{env,fetcher=globalThis.fetch,intakes}){
+module.exports=function bookingTools(app,{env,fetcher=globalThis.fetch,intakes,onBooking=()=>{}}){
   const clinicUrl=()=>env.CLINIC_URL||'http://127.0.0.1:3002';
   function authorized(req,res){
     const secret=env.VOICE_TOOLS_SECRET;
@@ -69,6 +69,7 @@ module.exports=function bookingTools(app,{env,fetcher=globalThis.fetch,intakes})
       if((status===200||status===201) && data.status==='confirmed'){
         const offered=record.offered?.get(slot_id)||{};
         record.booking={bookingId:data.bookingId,slotId:slot_id,doctor:offered.doctor,startsAt:offered.startsAt};
+        onBooking();
         console.log('[voice] booked during call',intake_id);
         return res.json({ok:true,status:'confirmed',doctor:offered.doctor,time:offered.startsAt?say(offered.startsAt):undefined});
       }

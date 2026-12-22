@@ -47,6 +47,11 @@ test('shared reads, role restrictions, idempotency, corrections and persistence'
     assert.equal(r.body.result.isError,undefined)
     r=await f.post('/v1/context','demo-voice-token',{patientId:'demo-patient'})
     assert.deepEqual(r.body.entries.map(e=>e.text),['Clinician note','Corrected report'])
+    const historical=await f.post('/v1/doctor-context','demo-doctor-token',{patientId:'demo-patient',includeSuperseded:true})
+    assert.equal(historical.status,200)
+    assert.equal(historical.body.entries.find(e=>e.entryId===entry.entryId).superseded,true)
+    assert.equal(historical.body.entries.find(e=>e.text==='Corrected report').superseded,false)
+    assert.equal((await f.post('/v1/context','demo-voice-token',{patientId:'demo-patient',includeSuperseded:true})).status,403)
     await f.close()
     const reopened=createMemoryServer(f.config)
     await new Promise(resolve=>reopened.server.listen(0,'127.0.0.1',resolve))
@@ -72,4 +77,18 @@ test('Telegram webhook only accepts linked private chats and deduplicates writes
     assert.equal(r.body.entries.length,1)
     assert.equal(sent.length,2)
   } finally { await f.close(); f.cleanup() }
+})
+
+
+test('doctor handoffs are limited to authorized patient reports',async()=>{
+  const {openStore}=await import('./store.js')
+  const store=openStore(':memory:')
+  const telegram={id:'tg',role:'telegram',patients:['demo-patient','other-patient']}
+  const doctor={id:'doc',role:'doctor',patients:['demo-patient']}
+  try{
+    store.append(telegram,{patientId:'demo-patient',encounterId:'i1',text:'Synthetic summary',requestKey:'r1'})
+    store.append(telegram,{patientId:'other-patient',encounterId:'i2',text:'Other summary',requestKey:'r2'})
+    assert.deepEqual(store.doctorHandoffs(doctor).map(e=>e.patientId),['demo-patient'])
+    assert.throws(()=>store.doctorHandoffs(telegram))
+  }finally{store.close()}
 })

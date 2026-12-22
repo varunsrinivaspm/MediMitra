@@ -114,7 +114,7 @@ try {
   for(const result of [standard,matchedCall]){
     assert.equal(result.status,'complete')
     assert.equal(result.followup.status,'scheduled')
-    assert.match(result.instructions,/^Simulated debrief/)
+    assert.match(result.instructions,/^Simulated visit notes/)
   }
   assert.equal((await cmd('--status',booking.bookingId)).followup.id,standard.followup.id)
   assert.equal((await cmd(webBooking.bookingId)).followup.id,matchedCall.followup.id)

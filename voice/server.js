@@ -1,7 +1,9 @@
 'use strict';
 const express = require('express');
-const {createHash,timingSafeEqual} = require('node:crypto');
+const {createHash,timingSafeEqual,randomBytes} = require('node:crypto');
 const {bolnaClient,interpretIntake,interpretBriefing,E164} = require('./bolna.js');
+const {patientDate} = require('../memory/dates.cjs');
+const {intakeJournal} = require('./intake-journal');
 const digest = value=>createHash('sha256').update(value).digest('hex');
 const sameSecret = (a,b)=>typeof a==='string' && typeof b==='string' && timingSafeEqual(Buffer.from(digest(a)),Buffer.from(digest(b)));
 const validId = x => typeof x === 'string' && /^[\w-]{1,100}$/.test(x);
@@ -100,7 +102,24 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
   app.locals.followups = require('./followup-worker').followupWorker({env,fetcher,bolna,log,
     contextFor: (patientId, encounterId) => app.locals.debriefs.contextFor(patientId, encounterId)});
   require('./consultation-report')(app,{env,bolna});
-  const intakes = new Map();
+  const journal=intakeJournal(env.VOICE_INTAKE_STATE_FILE);
+  const intakes = new Map(journal.load().map(record=>[record.intakeId,record]));
+  const startingIntakes=new Map();
+  function saveIntakes(){
+    try{journal.save(intakes);return true;}catch(error){log.error('[voice] intake journal unavailable',error.message);return false;}
+  }
+  function completeMock(record){
+    record.status='complete';
+    record.summary=record.concern.toLowerCase().includes('knee')?'Right knee pain since Saturday, worse on stairs.': [record.concern,record.details].filter(Boolean).join('. ');
+    record.unknowns=['Medicines'];
+  }
+  // A crash after submitting a call but before recording its provider ID
+  // cannot establish whether it rang. Fail closed instead of auto-redialling.
+  for(const record of intakes.values()){
+    if(record.status==='pending'&&record.mode==='live'&&!record.executionId)Object.assign(record,{status:'failed',error:'call_status_unknown'});
+    if(record.status==='pending'&&record.mode==='mock')completeMock(record);
+  }
+  if(env.VOICE_INTAKE_STATE_FILE&&!saveIntakes())throw Error('Intake journal could not be initialized');
   const briefings = new Map();
   // Persist provider references so result lookup survives a voice restart.
   const briefingFile=env.BRIEFING_STATE_FILE;
@@ -121,13 +140,25 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
   require('./matching-tools.js')(app);
   require('./discovery-tool.js')(app,{env,fetcher});
   require('./book-matched.js')(app,id=>intakes.get(id)?.patientId);
-  require('./booking-tools.js')(app, {env, fetcher, intakes});
+  require('./booking-tools.js')(app, {env, fetcher, intakes, onBooking:saveIntakes});
 
   // Shared memory scoped to the intake's patient (channel-specific IDs).
   async function memoryFor(patientId) {
     const base = await memory;
     return base && patientId ? base.forPatient(patientId) : base;
   }
+
+  const memoryEnabled = env.VOICE_MEMORY === '1';
+  function memoryVariables(record, profile) {
+    if (!memoryEnabled || !record.patientId) return {};
+    const memoryToken=randomBytes(24).toString('hex');
+    record.memoryTokenHash=digest(memoryToken);
+    record.memoryOpenedAt = now();
+    record.memoryExpires = record.memoryOpenedAt + 30 * 60 * 1000;
+    return { memory_session: memoryToken, patient_profile: JSON.stringify(profile?.sections || {}), call_date: patientDate(record.memoryOpenedAt) };
+  }
+
+  if (memoryEnabled) require('./memory-tools')(app, {intakes, memoryFor, now});
 
   function view(record) {
     const out = { intakeId: record.intakeId, status: record.status, mode: record.mode };
@@ -143,6 +174,19 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
     return out;
   }
 
+  async function persistSummary(record){
+    if(!record.summaryPending||record.summaryWriting)return record.summaryWriting;
+    record.summaryWriting=(async()=>{
+      try{
+        const shared=await memoryFor(record.patientId);
+        if(shared)await shared.update(record.intakeId,record.summary,record.summaryRequestKey);
+        record.summaryPending=false;saveIntakes();
+      }catch{log.error('[voice] will retry saving call summary to memory',record.intakeId);}
+      finally{record.summaryWriting=null;}
+    })();
+    return record.summaryWriting;
+  }
+
   // Checks Bolna for a pending live intake. A polls every 2 s, so checks are
   // throttled and shared between concurrent requests.
   function refresh(record) {
@@ -154,13 +198,12 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
         if (record.status !== 'pending') return;
         if (result.callEnded && !record.callEndedAt) { record.callEndedAt = now(); log.log('[voice] call ended, waiting for Bolna summary', record.intakeId); }
         if (result.state === 'complete') {
-          try {
-            const shared = await memoryFor(record.patientId);
-            if (shared) await shared.update(record.intakeId, result.summary, 'call-'+digest(record.executionId));
-          } catch { log.error('[voice] could not save call summary to memory', record.intakeId); }
           Object.assign(record, {status:'complete', summary:result.summary, unknowns:result.unknowns,
             corrections:result.corrections, possibleEmergency:result.possibleEmergency,
-            visitPurpose:result.visitPurpose, inPersonAppointment:result.inPersonAppointment});
+            visitPurpose:result.visitPurpose, inPersonAppointment:result.inPersonAppointment,
+            summaryPending:true,summaryRequestKey:'call-'+digest(record.executionId)});
+          saveIntakes();
+          await persistSummary(record);
           log.log('[voice] intake complete', record.intakeId, record.callEndedAt ? `(summary ${Math.round((now()-record.callEndedAt)/1000)}s after hang-up)` : '');
           if (result.possibleEmergency) briefEmergency(record.intakeId, emergencyBrief({ where: 'call',
             trigger: result.emergencyReason, summary: result.stoppedEarly ? '' : result.summary,
@@ -173,7 +216,7 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
             intakeBrief({ ...result, language: record.language }), record.patientId)
             .catch(() => {}); // Logged inside.
         } else if (result.state === 'failed') {
-          Object.assign(record, {status:'failed', error:result.error});
+          Object.assign(record, {status:'failed', error:result.error});saveIntakes();
           log.log('[voice] intake failed', record.intakeId, result.error);
         }
       } catch (err) {
@@ -181,12 +224,24 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
       } finally {
         record.checkedAt = now();
         record.checking = null;
-        if (record.status === 'pending' && now() - record.startedAt > live.giveUpMs)
-          Object.assign(record, {status:'failed', error:'timeout'});
+        if (record.status === 'pending' && now() - record.startedAt > live.giveUpMs){
+          Object.assign(record, {status:'failed', error:'timeout'});saveIntakes();
+        }
       }
     })();
     return record.checking;
   }
+
+  let intakeTimer=null,polling=false;
+  async function pollIntakes(){
+    if(polling)return;
+    polling=true;
+    try{for(const record of intakes.values()){
+      if(live&&record.mode==='live'&&record.status==='pending'&&record.executionId)await refresh(record);
+      else if(record.summaryPending)await persistSummary(record);
+    }}finally{polling=false;}
+  }
+  app.locals.intakePoller={poll:pollIntakes,start:()=>{if(!intakeTimer){intakeTimer=setInterval(()=>void pollIntakes(),5000);intakeTimer.unref();}},stop:()=>{if(intakeTimer)clearInterval(intakeTimer);intakeTimer=null;}};
 
   app.get('/health', (_, res) => res.json({ ok: true, mode: live ? 'live' : 'mock' }));
 
@@ -195,51 +250,66 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
     if (!validId(intakeId) || !validText(concern) || !validText(language) || typeof consent !== 'boolean' || (details != null && typeof details !== 'string') || (patientId != null && !validId(patientId))) {
       return res.status(400).json({ error: 'invalid_input' });
     }
-    const existing = intakes.get(intakeId);
-    if (existing && existing.patientId !== patientId) return res.status(409).json({error:'intake_patient_mismatch'});
-    // Retries never redial, except after a live call that failed.
-    if (consent && existing && existing.status !== 'failed') return res.status(202).json(view(existing));
-    try {
-      const shared=await memoryFor(patientId);
-      if (shared && patientId) await shared.setLanguage?.(language).catch(()=>{});
-      if(shared) {
-        const report=[concern,details].filter(Boolean).join('. ');
-        await shared.update(intakeId,report,'intake-'+digest(intakeId+'\n'+report));
-      }
-    } catch { return res.status(503).json({error:'memory_unavailable'}); }
-    if (!consent) {
-      const record = { intakeId, patientId, status: 'complete', mode: 'text', summary: (details?.trim() || concern).trim(), unknowns: [], concern, language };
-      intakes.set(intakeId, record);
-      return res.status(202).json(view(record));
+    while(startingIntakes.has(intakeId)){
+      const pending=startingIntakes.get(intakeId);
+      if(pending.patientId!==patientId)return res.status(409).json({error:'intake_patient_mismatch'});
+      await pending.promise;
     }
-    if (live) {
-      const record = { intakeId, patientId, status: 'pending', mode: 'live', startedAt: now(), concern, details, language, channel };
-      intakes.set(intakeId, record);
+    let release;
+    const reservation={patientId,promise:new Promise(resolve=>{release=resolve;})};
+    startingIntakes.set(intakeId,reservation);
+    try{
+      const existing = intakes.get(intakeId);
+      if (existing && existing.patientId !== patientId) return res.status(409).json({error:'intake_patient_mismatch'});
+      // Retries never redial, except after a live call that failed.
+      if(consent&&(existing?.error==='call_status_unknown'||(existing?.error==='timeout'&&existing.executionId)))return res.status(502).json({error:'call_status_unknown'});
+      if (consent && existing && existing.status !== 'failed') return res.status(202).json(view(existing));
+      let profile;
       try {
-        record.executionId = await bolna.placeCall({
-          agentId: live.intakeAgentId, to: live.patientPhone, from: live.fromNumber, language,
-          userData: { intake_id: intakeId, concern: concern.trim(), details: (details || '').trim(), language },
-        });
-      } catch (err) {
-        intakes.delete(intakeId);
-        log.error('[voice] intake call not started', intakeId, err.message, err.detail || '');
-        return res.status(502).json({ error: 'call_not_started' });
+        const shared=await memoryFor(patientId);
+        if (memoryEnabled && patientId && shared) profile=await shared.profile();
+        if (shared && patientId) await shared.setLanguage?.(language).catch(()=>{});
+        if(shared) {
+          const report=[concern,details].filter(Boolean).join('. ');
+          await shared.update(intakeId,report,'intake-'+digest(intakeId+'\n'+report));
+        }
+      } catch { return res.status(503).json({error:'memory_unavailable'}); }
+      if (!consent) {
+        const record = { intakeId, patientId, status: 'complete', mode: 'text', summary: (details?.trim() || concern).trim(), unknowns: [], concern, language, channel };
+        intakes.set(intakeId, record);
+        if(!saveIntakes())return res.status(503).json({error:'intake_journal_unavailable'});
+        return res.status(202).json(view(record));
       }
-      log.log('[voice] intake call queued', intakeId);
-      return res.status(202).json(view(record));
-    }
-    const record = { intakeId, patientId, status: 'pending', mode: 'mock', concern, details, language };
-    intakes.set(intakeId, record);
-    log.log('[voice] intake', intakeId, 'mock');
-    setTimeout(() => {
-      if (intakes.get(intakeId) !== record || record.status !== 'pending') return;
-      record.status = 'complete';
-      record.summary = concern.toLowerCase().includes('knee')
-        ? 'Right knee pain since Saturday, worse on stairs.'
-        : [concern, details].filter(Boolean).join('. ');
-      record.unknowns = ['Medicines'];
-    }, mockDelayMs).unref?.();
-    res.status(202).json(view(record));
+      if (live) {
+        const record = { intakeId, patientId, status: 'pending', mode: 'live', startedAt: now(), concern, details, language, channel };
+        intakes.set(intakeId, record);
+        const userData={intake_id:intakeId,concern:concern.trim(),details:(details||'').trim(),language,...memoryVariables(record,profile)};
+        if(!saveIntakes()){intakes.delete(intakeId);return res.status(503).json({error:'intake_journal_unavailable'});}
+        try {
+          record.executionId = await bolna.placeCall({
+            agentId: live.intakeAgentId, to: live.patientPhone, from: live.fromNumber, language,
+            userData,
+          });
+        } catch (err) {
+          if(err.uncertain||err.status>=500){Object.assign(record,{status:'failed',error:'call_status_unknown'});saveIntakes();return res.status(502).json({error:'call_status_unknown'});}
+          intakes.delete(intakeId);saveIntakes();
+          log.error('[voice] intake call not started', intakeId, err.message, err.detail || '');
+          return res.status(502).json({ error: 'call_not_started' });
+        }
+        saveIntakes();
+        log.log('[voice] intake call queued', intakeId);
+        return res.status(202).json(view(record));
+      }
+      const record = { intakeId, patientId, status: 'pending', mode: 'mock', concern, details, language, channel };
+      intakes.set(intakeId, record);
+      if(!saveIntakes())return res.status(503).json({error:'intake_journal_unavailable'});
+      log.log('[voice] intake', intakeId, 'mock');
+      setTimeout(() => {
+        if (intakes.get(intakeId) !== record || record.status !== 'pending') return;
+        completeMock(record);saveIntakes();
+      }, mockDelayMs).unref?.();
+      res.status(202).json(view(record));
+    }finally{startingIntakes.delete(intakeId);release();}
   });
 
   // Normalized provider callback. A Bolna webhook adapter must authenticate the
@@ -257,7 +327,7 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
       if(!shared) return res.status(503).json({error:'memory_unavailable'});
       await shared.update(intakeId,summary,'call-'+digest(callId));
       const record=intakes.get(intakeId);
-      record.status='complete'; record.summary=summary;
+      record.status='complete'; record.summary=summary;saveIntakes();
       return res.json({ok:true});
     } catch { return res.status(503).json({error:'memory_unavailable'}); }
   });
@@ -265,7 +335,8 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
   app.get('/intakes/:id', async (req, res) => {
     const record = intakes.get(req.params.id);
     if (!record) return res.status(404).json({ error: 'not_found' });
-    if (record.mode === 'live' && record.status === 'pending' && record.executionId) await refresh(record);
+    if (live && record.mode === 'live' && record.status === 'pending' && record.executionId) await refresh(record);
+    else if(record.summaryPending)await persistSummary(record);
     res.json(view(record));
   });
 
@@ -453,8 +524,9 @@ function createApp({env=process.env, fetcher=globalThis.fetch, memory, now=Date.
       if (!record) return {};
       const shared = await memoryFor(record.patientId).catch(() => null);
       const ctx = shared ? await shared.context().catch(() => null) : null;
+      const profile = memoryEnabled && record.patientId && shared ? await shared.profile().catch(() => null) : null;
       const history = (ctx?.entries || []).map(e => e.source + ': ' + e.text).join('\n');
-      return { summary: record?.summary, concern: record?.concern, language: record?.language, history };
+      return { summary: record?.summary, concern: record?.concern, language: record?.language, history, ...memoryVariables(record, profile) };
     },
   });
   callbacks.routes(app);
@@ -472,6 +544,7 @@ if (require.main === module) {
   const app = createApp();
   if (process.env.VOICE_MODE==='live' && !process.env.DOCTOR_CALL_SECRET)
     throw Error('Set DOCTOR_CALL_SECRET on clinic, voice and the Telegram watcher before running live')
+  app.locals.intakePoller.start();
   app.locals.callbacks.start();
   app.locals.debriefs.start();
   app.locals.followups.start();
