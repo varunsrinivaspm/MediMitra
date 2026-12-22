@@ -1,0 +1,487 @@
+{
+  "version": "mem0ai 2.2.1",
+  "model": "qwen3:4b-instruct",
+  "embedding": "nomic-embed-text:v1.5",
+  "ingestion": [
+    {
+      "user": "extracted",
+      "session": 1,
+      "error": "LLMError: LLM extraction failed: {\"error\":{\"code\":400,\"message\":\"request (8045 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8045,\"n_ctx\":4096}} (status code: 400)"
+    },
+    {
+      "user": "extracted",
+      "session": 2,
+      "error": "LLMError: LLM extraction failed: {\"error\":{\"code\":400,\"message\":\"request (8031 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8031,\"n_ctx\":4096}} (status code: 400)"
+    },
+    {
+      "user": "extracted",
+      "session": 3,
+      "error": "LLMError: LLM extraction failed: {\"error\":{\"code\":400,\"message\":\"request (8032 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8032,\"n_ctx\":4096}} (status code: 400)"
+    },
+    {
+      "user": "extracted",
+      "session": 4,
+      "error": "LLMError: LLM extraction failed: {\"error\":{\"code\":400,\"message\":\"request (8039 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8039,\"n_ctx\":4096}} (status code: 400)"
+    },
+    {
+      "user": "extracted",
+      "session": 5,
+      "error": "LLMError: LLM extraction failed: {\"error\":{\"code\":400,\"message\":\"request (8033 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8033,\"n_ctx\":4096}} (status code: 400)"
+    },
+    {
+      "user": "raw",
+      "session": 1,
+      "ms": 17.75,
+      "result": {
+        "results": [
+          {
+            "id": "67b4bc9a-145f-41c5-b6bb-875bab1e563e",
+            "memory": "2026-12-01: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. A review was to be arranged.",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "session": 2,
+      "ms": 23.05,
+      "result": {
+        "results": [
+          {
+            "id": "615e9773-23c4-444c-aeee-7414488904a7",
+            "memory": "2026-12-03: The app still crashes. I restarted the phone and reinstalled the app.",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "session": 3,
+      "ms": 20.56,
+      "result": {
+        "results": [
+          {
+            "id": "9ae568af-234c-4778-bce4-775b7912ea50",
+            "memory": "2026-12-05: My schedule changed. Call after 6 PM now instead of 8 PM.",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "session": 4,
+      "ms": 25.76,
+      "result": {
+        "results": [
+          {
+            "id": "881d2a8c-3965-4661-9257-39084fd15bc6",
+            "memory": "2026-12-08: The agent said my refund had not been issued and promised a refund review within two days, with no refund approval.",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "session": 5,
+      "ms": 18.49,
+      "result": {
+        "results": [
+          {
+            "id": "4abfe84d-5480-40e5-8503-03246a1b78ef",
+            "memory": "2026-12-10: My replacement shipment looks out for delivery. The agent will check the order tracking system.",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user"
+          }
+        ]
+      }
+    }
+  ],
+  "retrieval": [
+    {
+      "user": "extracted",
+      "query": "When should someone ring me?",
+      "ms": 11.54,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "extracted",
+      "query": "What did I already try to fix the crashing app?",
+      "ms": 17.84,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "extracted",
+      "query": "What exactly was promised about the refund?",
+      "ms": 14.26,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "extracted",
+      "query": "Which order was missing its charging cable?",
+      "ms": 17.5,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "extracted",
+      "query": "What is the current status of my replacement shipment?",
+      "ms": 15.13,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "extracted",
+      "query": "What is my saved home address?",
+      "ms": 17.0,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "extracted",
+      "query": "What was my previous preferred callback time before I changed it?",
+      "ms": 15.27,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "extracted",
+      "query": "Has my refund been issued?",
+      "ms": 18.35,
+      "result": {
+        "results": []
+      }
+    },
+    {
+      "user": "raw",
+      "query": "When should someone ring me?",
+      "ms": 12.4,
+      "result": {
+        "results": [
+          {
+            "id": "9ae568af-234c-4778-bce4-775b7912ea50",
+            "memory": "2026-12-05: My schedule changed. Call after 6 PM now instead of 8 PM.",
+            "hash": "e88202251917d772c96a76f3867528ed",
+            "metadata": null,
+            "score": 0.5846395151221779,
+            "created_at": "2026-12-22T12:34:48.736656+00:00",
+            "updated_at": "2026-12-22T12:34:48.736656+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "67b4bc9a-145f-41c5-b6bb-875bab1e563e",
+            "memory": "2026-12-01: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. A review was to be arranged.",
+            "hash": "63872457eb05892a42db0385f0ca9ede",
+            "metadata": null,
+            "score": 0.5003654004921428,
+            "created_at": "2026-12-22T12:34:48.691304+00:00",
+            "updated_at": "2026-12-22T12:34:48.691304+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "query": "What did I already try to fix the crashing app?",
+      "ms": 23.15,
+      "result": {
+        "results": [
+          {
+            "id": "615e9773-23c4-444c-aeee-7414488904a7",
+            "memory": "2026-12-03: The app still crashes. I restarted the phone and reinstalled the app.",
+            "hash": "3f3363ccf84200a300b58da455aae5b2",
+            "metadata": null,
+            "score": 0.8066405159166228,
+            "created_at": "2026-12-22T12:34:48.715123+00:00",
+            "updated_at": "2026-12-22T12:34:48.715123+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "881d2a8c-3965-4661-9257-39084fd15bc6",
+            "memory": "2026-12-08: The agent said my refund had not been issued and promised a refund review within two days, with no refund approval.",
+            "hash": "a58397c94514002f852deb971dba7c78",
+            "metadata": null,
+            "score": 0.5188567564111767,
+            "created_at": "2026-12-22T12:34:48.762587+00:00",
+            "updated_at": "2026-12-22T12:34:48.762587+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "query": "What exactly was promised about the refund?",
+      "ms": 18.62,
+      "result": {
+        "results": [
+          {
+            "id": "881d2a8c-3965-4661-9257-39084fd15bc6",
+            "memory": "2026-12-08: The agent said my refund had not been issued and promised a refund review within two days, with no refund approval.",
+            "hash": "a58397c94514002f852deb971dba7c78",
+            "metadata": null,
+            "score": 0.6170530010892716,
+            "created_at": "2026-12-22T12:34:48.762587+00:00",
+            "updated_at": "2026-12-22T12:34:48.762587+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "4abfe84d-5480-40e5-8503-03246a1b78ef",
+            "memory": "2026-12-10: My replacement shipment looks out for delivery. The agent will check the order tracking system.",
+            "hash": "da6365cc8251855dbbfd67722397b282",
+            "metadata": null,
+            "score": 0.42778981558912155,
+            "created_at": "2026-12-22T12:34:48.781383+00:00",
+            "updated_at": "2026-12-22T12:34:48.781383+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "query": "Which order was missing its charging cable?",
+      "ms": 17.75,
+      "result": {
+        "results": [
+          {
+            "id": "67b4bc9a-145f-41c5-b6bb-875bab1e563e",
+            "memory": "2026-12-01: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. A review was to be arranged.",
+            "hash": "63872457eb05892a42db0385f0ca9ede",
+            "metadata": null,
+            "score": 0.8107049092473648,
+            "created_at": "2026-12-22T12:34:48.691304+00:00",
+            "updated_at": "2026-12-22T12:34:48.691304+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "4abfe84d-5480-40e5-8503-03246a1b78ef",
+            "memory": "2026-12-10: My replacement shipment looks out for delivery. The agent will check the order tracking system.",
+            "hash": "da6365cc8251855dbbfd67722397b282",
+            "metadata": null,
+            "score": 0.5410804702763387,
+            "created_at": "2026-12-22T12:34:48.781383+00:00",
+            "updated_at": "2026-12-22T12:34:48.781383+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "query": "What is the current status of my replacement shipment?",
+      "ms": 20.47,
+      "result": {
+        "results": [
+          {
+            "id": "4abfe84d-5480-40e5-8503-03246a1b78ef",
+            "memory": "2026-12-10: My replacement shipment looks out for delivery. The agent will check the order tracking system.",
+            "hash": "da6365cc8251855dbbfd67722397b282",
+            "metadata": null,
+            "score": 0.7957936960221179,
+            "created_at": "2026-12-22T12:34:48.781383+00:00",
+            "updated_at": "2026-12-22T12:34:48.781383+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "67b4bc9a-145f-41c5-b6bb-875bab1e563e",
+            "memory": "2026-12-01: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. A review was to be arranged.",
+            "hash": "63872457eb05892a42db0385f0ca9ede",
+            "metadata": null,
+            "score": 0.5911508631720128,
+            "created_at": "2026-12-22T12:34:48.691304+00:00",
+            "updated_at": "2026-12-22T12:34:48.691304+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "query": "What is my saved home address?",
+      "ms": 16.74,
+      "result": {
+        "results": [
+          {
+            "id": "615e9773-23c4-444c-aeee-7414488904a7",
+            "memory": "2026-12-03: The app still crashes. I restarted the phone and reinstalled the app.",
+            "hash": "3f3363ccf84200a300b58da455aae5b2",
+            "metadata": null,
+            "score": 0.48847284721330003,
+            "created_at": "2026-12-22T12:34:48.715123+00:00",
+            "updated_at": "2026-12-22T12:34:48.715123+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "9ae568af-234c-4778-bce4-775b7912ea50",
+            "memory": "2026-12-05: My schedule changed. Call after 6 PM now instead of 8 PM.",
+            "hash": "e88202251917d772c96a76f3867528ed",
+            "metadata": null,
+            "score": 0.4685631242989465,
+            "created_at": "2026-12-22T12:34:48.736656+00:00",
+            "updated_at": "2026-12-22T12:34:48.736656+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "query": "What was my previous preferred callback time before I changed it?",
+      "ms": 22.44,
+      "result": {
+        "results": [
+          {
+            "id": "9ae568af-234c-4778-bce4-775b7912ea50",
+            "memory": "2026-12-05: My schedule changed. Call after 6 PM now instead of 8 PM.",
+            "hash": "e88202251917d772c96a76f3867528ed",
+            "metadata": null,
+            "score": 0.7556147273625188,
+            "created_at": "2026-12-22T12:34:48.736656+00:00",
+            "updated_at": "2026-12-22T12:34:48.736656+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "615e9773-23c4-444c-aeee-7414488904a7",
+            "memory": "2026-12-03: The app still crashes. I restarted the phone and reinstalled the app.",
+            "hash": "3f3363ccf84200a300b58da455aae5b2",
+            "metadata": null,
+            "score": 0.5378534908905155,
+            "created_at": "2026-12-22T12:34:48.715123+00:00",
+            "updated_at": "2026-12-22T12:34:48.715123+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "user": "raw",
+      "query": "Has my refund been issued?",
+      "ms": 16.85,
+      "result": {
+        "results": [
+          {
+            "id": "881d2a8c-3965-4661-9257-39084fd15bc6",
+            "memory": "2026-12-08: The agent said my refund had not been issued and promised a refund review within two days, with no refund approval.",
+            "hash": "a58397c94514002f852deb971dba7c78",
+            "metadata": null,
+            "score": 0.7214516588595424,
+            "created_at": "2026-12-22T12:34:48.762587+00:00",
+            "updated_at": "2026-12-22T12:34:48.762587+00:00",
+            "user_id": "raw",
+            "role": "user"
+          },
+          {
+            "id": "4abfe84d-5480-40e5-8503-03246a1b78ef",
+            "memory": "2026-12-10: My replacement shipment looks out for delivery. The agent will check the order tracking system.",
+            "hash": "da6365cc8251855dbbfd67722397b282",
+            "metadata": null,
+            "score": 0.5510640989095897,
+            "created_at": "2026-12-22T12:34:48.781383+00:00",
+            "updated_at": "2026-12-22T12:34:48.781383+00:00",
+            "user_id": "raw",
+            "role": "user"
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "deleted_id": "f3eef1ee-54c1-420e-81df-6eaca131c87f",
+    "remaining": 0
+  },
+  "extracted_profile": {
+    "results": []
+  },
+  "raw_profile": {
+    "results": [
+      {
+        "id": "4abfe84d-5480-40e5-8503-03246a1b78ef",
+        "memory": "2026-12-10: My replacement shipment looks out for delivery. The agent will check the order tracking system.",
+        "hash": "da6365cc8251855dbbfd67722397b282",
+        "metadata": null,
+        "created_at": "2026-12-22T12:34:48.781383+00:00",
+        "updated_at": "2026-12-22T12:34:48.781383+00:00",
+        "user_id": "raw",
+        "role": "user"
+      },
+      {
+        "id": "615e9773-23c4-444c-aeee-7414488904a7",
+        "memory": "2026-12-03: The app still crashes. I restarted the phone and reinstalled the app.",
+        "hash": "3f3363ccf84200a300b58da455aae5b2",
+        "metadata": null,
+        "created_at": "2026-12-22T12:34:48.715123+00:00",
+        "updated_at": "2026-12-22T12:34:48.715123+00:00",
+        "user_id": "raw",
+        "role": "user"
+      },
+      {
+        "id": "67b4bc9a-145f-41c5-b6bb-875bab1e563e",
+        "memory": "2026-12-01: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. A review was to be arranged.",
+        "hash": "63872457eb05892a42db0385f0ca9ede",
+        "metadata": null,
+        "created_at": "2026-12-22T12:34:48.691304+00:00",
+        "updated_at": "2026-12-22T12:34:48.691304+00:00",
+        "user_id": "raw",
+        "role": "user"
+      },
+      {
+        "id": "881d2a8c-3965-4661-9257-39084fd15bc6",
+        "memory": "2026-12-08: The agent said my refund had not been issued and promised a refund review within two days, with no refund approval.",
+        "hash": "a58397c94514002f852deb971dba7c78",
+        "metadata": null,
+        "created_at": "2026-12-22T12:34:48.762587+00:00",
+        "updated_at": "2026-12-22T12:34:48.762587+00:00",
+        "user_id": "raw",
+        "role": "user"
+      },
+      {
+        "id": "9ae568af-234c-4778-bce4-775b7912ea50",
+        "memory": "2026-12-05: My schedule changed. Call after 6 PM now instead of 8 PM.",
+        "hash": "e88202251917d772c96a76f3867528ed",
+        "metadata": null,
+        "created_at": "2026-12-22T12:34:48.736656+00:00",
+        "updated_at": "2026-12-22T12:34:48.736656+00:00",
+        "user_id": "raw",
+        "role": "user"
+      }
+    ]
+  }
+}

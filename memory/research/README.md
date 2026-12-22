@@ -2,6 +2,10 @@
 
 An independent personal project by Varun Srinivas, with AI-assisted implementation. It began with an Obsidian-style second brain and then extended the MediMitra voice-agent project into a testbed for persistent, scoped, evolving knowledge. This lab uses only fictional records; no employer, user, or patient data.
 
+## Interactive evidence viewer
+
+Run `node memory/research/viewer.mjs` and open http://127.0.0.1:3211. Inspect saved retrieval and model-answer evidence, switching between personal, shared and healthcare scenarios. This local viewer exposes the entire fictional fixture for learning. It is not a production authentication demonstration.
+
 ## Run
 
 Requires Node.js 22.13+, Ollama running locally, and the Nomic embedding model.
@@ -23,3 +27,19 @@ The fixture includes three distinct contexts: a personal second brain, a shared 
 - Vault tests exercise portable Markdown export with scoped relationship metadata and demonstrate why derived state must be rebuilt on deletion.
 
 Read [the memory research field guide](FIELD-GUIDE.md) for the product/investment analysis.
+
+
+## Repeat local vendor probes
+
+Mem0 OSS was tested with a separate Python virtual environment and the same local model weights using a larger context alias. Use a fresh scratch directory for each run.
+
+```sh
+python3 -m venv /tmp/memory-research-venv
+/tmp/memory-research-venv/bin/pip install mem0ai==2.2.1 ollama
+printf 'FROM qwen3:4b-instruct\nPARAMETER num_ctx 12288\n' > /tmp/memory-research-Modelfile
+ollama create medimitra-qwen3-memory-12k -f /tmp/memory-research-Modelfile
+RESEARCH_MEMORY_MODEL=medimitra-qwen3-memory-12k /tmp/memory-research-venv/bin/python memory/research/mem0-probe.py /tmp/mem0-research-fresh
+RESEARCH_MEMORY_MODEL=medimitra-qwen3-memory-12k /tmp/memory-research-venv/bin/python memory/research/mem0-verify.py /tmp/mem0-research-fresh
+```
+
+The default 4K context configuration failed inference; the larger-context experiment was successful but exposed temporal extraction errors. Both raw reports and the restart result are under `results/`.

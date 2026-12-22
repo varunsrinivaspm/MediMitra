@@ -96,6 +96,18 @@ The earlier MediMitra prototype provides a live voice check: a corrected patient
 
 The earlier Supermemory local experiment used the official local server, Qwen 4B and Nomic. In eight synthetic support scenarios, internal semantic and vendor hybrid both obtained 7/8 text answers and both reached 8/8 with authoritative live state. Local vendor hybrid search was 41–55 ms; asynchronous fact extraction took about 34 seconds to produce three facts in one job and about 181 seconds to produce zero in another. The incomplete local queue and small model limit that comparison. It is evidence about the local integration only, not hosted vendor performance.
 
+### Direct Mem0 OSS experiment
+
+Installed the official `mem0ai==2.2.1` Python package in an isolated environment with embedded Qdrant, the same local Nomic embeddings and the Qwen 4B instruct model. Telemetry was disabled. Five synthetic support notes were ingested with fact inference and repeated in a separate user scope with direct storage. The notes paraphrase the earlier support experiment; these are not identical inputs to the prior Supermemory run.
+
+Default model context was 4,096 tokens. All five inference writes failed because the framework's prompt was roughly 8,000 tokens before generation. Direct vector insertion worked at around 18–26 ms per note. Creating a separate local model alias with a 12,288-token context made all five inference writes succeed. The local inference writes took 26–105 seconds (some overlapped with the public benchmark), generating five notes. **Four of five inferred notes assigned the ingestion date of December 22 to events explicitly dated earlier.** One retained note also omitted the earlier shipment observation and inferred an order association. The same raw notes preserved their original dates. The OSS `timestamp` argument was rejected in a separately verified call, and is described as platform-only in the installed API. This is an observed interaction between the OSS version, local model and inputs, not a claim about hosted Mem0.
+
+Both inferred and raw contexts provided relevant evidence for the contact preference, troubleshooting, refund-review promise, missing order item and historical callback time. The unknown-address query still retrieved candidates, demonstrating why the application must judge whether evidence answers a question. A current shipment status needs live business state. Median top-two search latency was 23.49 ms (inferred) and 19.74 ms (raw), local and without a generation call. None of the returned records belonged to the separate synthetic user. Deleting that user's scratch record left zero records, and reopening the persistent Qdrant database in a fresh process returned five inferred and five raw notes and zero deleted foreign notes. This test verifies basic local index persistence/deletion, not physical erasure from storage or backups.
+
+The important product question is whether the vendor's production extractor and lifecycle management improve over evidence-preserving raw retrieval by enough to justify its cost and dependency. Long prompts consume context and compute even before an input is large. Comparing only search results can hide this major part of the service.
+
+Evidence: [default context](results/mem0-default-context.json), [larger context](results/mem0-12k.json), [restart, deletion and timestamp probe](results/mem0-restart.json).
+
 ## Market map: choose by workload
 
 | Approach | Where it fits | What to test |
@@ -108,7 +120,7 @@ The earlier Supermemory local experiment used the official local server, Qwen 4B
 | Zep / Graphiti | Temporal entity relationships, shared graphs and evolving state | Correct edge invalidation, temporal reasoning, graph extraction cost, traversal access |
 | Hybrid application + platform | Business state and consent remain app-owned; memory layer serves unstructured knowledge | API reliability, dual-write recovery, permission mapping and migration |
 
-These are product capabilities documented by providers, not independent feature-by-feature verification. The local lab tested Supermemory and an internal baseline, not the hosted versions of all vendors.
+These are product capabilities documented by providers, not independent feature-by-feature verification. The local lab tested Supermemory, Mem0 OSS and internal baselines. Hosted versions of those services and Graphiti remain untested.
 
 ## The hard problems and how to evaluate them
 
@@ -142,7 +154,21 @@ Choose via an A/B with the same raw events, same access boundaries, same answer 
 
 For C calls per month, R retrievals per call, T ingested tokens per call, search price S dollars per million queries and ingestion price I dollars per million tokens, metered vendor memory cost is C × (R × S + T × I) / 1,000,000. Add minimum plan, egress, storage and support. Internal cost is extraction model spend, embedding spend, storage, compute, monitoring, engineering and on-call, plus migration and incident cost. The delta in application-level LLM token use and outcome quality may dominate raw memory API charges.
 
-For example, at an assumed one million calls per month, four searches and 1,000 ingested tokens per call, with hypothetical $5/unit-million rates for both, metered usage is $5,020/month. This is arithmetic under illustrative assumptions, not a vendor quote. If the number of ingested tokens doubles, the assumed cost rises to $10,020. Measure real ingestion and negotiate rates before deciding.
+For example, at an assumed one million calls per month, four searches and 1,000 ingested tokens per call, with hypothetical $5/unit-million rates for both, metered usage is $5,020/month. This is arithmetic under illustrative assumptions, using Supermemory’s publicly advertised text-memory and search list rates on December 22, 2026, before plan and operation charges. If the number of ingested tokens doubles, the assumed cost rises to $10,020. Measure real ingestion and negotiate rates before deciding.
+
+### Pricing structures and product strategy
+
+| Provider | Public pricing basis (December 22, 2026) | Commercial implication |
+|---|---|---|
+| Supermemory | $5 / million plain-text memory SM tokens; $5 / million searches; separately metered advanced operations | Sensitive to incremental ingestion length, richer content and operation choice. Credits and plan terms matter. |
+| Mem0 | Developer plan and negotiated production plans, usage on adds and retrieval, with own model key under specified free terms | Obtain an enterprise quote and account for model cost as well as the memory API. |
+| Zep | Flex $125/month including 50,000 credits; one credit per 350 bytes or part of an episode, then $25 per 10,000 credits | Sensitive to serialized episode size and batching. Retrieval is listed as unmetered. Enterprise terms differ. |
+
+For an illustrative 100,000 monthly calls, four retrievals per call, and 1,000 billable Supermemory tokens or one 4,000-byte Zep episode per call, Supermemory's text-memory/search meter would consume about $502. Zep's stated Flex credit formula would require about 1.2 million credits, or $3,000 including the first 50,000 credits. These are arithmetic under independent workload assumptions and current public rates, not equivalent-service quotes. The providers meter different units, offer different capabilities and may have negotiated rates. Test actual billable volumes and quality before comparisons.
+
+Supermemory also published a decision to wind down its company-brain and Nova products in order to concentrate on the API and infrastructure. This is relevant to the go-to-market thesis: it suggests a strategic focus on serving developers building agent products, while raising the separate question of whether workplace knowledge products are a distribution channel or a competing end application. It does not establish customer retention or financial performance.
+
+Sources: [Supermemory pricing](https://supermemory.ai/pricing/), [Mem0 pricing](https://mem0.ai/pricing), [Zep pricing](https://www.getzep.com/pricing/), [Supermemory product update](https://supermemory.ai/blog/an-update-to-supermemory/).
 
 ## Investment lens — what survives a cheaper competitor?
 
