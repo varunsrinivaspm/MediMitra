@@ -1,0 +1,146 @@
+[
+  {
+    "q": "When should someone ring me?",
+    "useState": false,
+    "contextChars": 277,
+    "context": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.\n2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+    "answer": "Someone should ring you after 6 PM.",
+    "ms": 8589,
+    "retrievalMs": 55
+  },
+  {
+    "q": "When should someone ring me?",
+    "useState": true,
+    "contextChars": 362,
+    "context": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.\n2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+    "answer": "Someone should ring you after 6 PM.",
+    "ms": 2462,
+    "retrievalMs": 55
+  },
+  {
+    "q": "What did I already try to fix the crashing app?",
+    "useState": false,
+    "contextChars": 294,
+    "context": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.\n2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+    "answer": "You already tried restarting your phone and reinstalling the app.",
+    "ms": 1069,
+    "retrievalMs": 47
+  },
+  {
+    "q": "What did I already try to fix the crashing app?",
+    "useState": true,
+    "contextChars": 379,
+    "context": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.\n2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+    "answer": "You already tried restarting your phone and reinstalling the app.",
+    "ms": 1540,
+    "retrievalMs": 47
+  },
+  {
+    "q": "What exactly was promised about the refund?",
+    "useState": false,
+    "contextChars": 294,
+    "context": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.\n2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+    "answer": "A refund review was promised within two days, not a refund approval.",
+    "ms": 1273,
+    "retrievalMs": 50
+  },
+  {
+    "q": "What exactly was promised about the refund?",
+    "useState": true,
+    "contextChars": 379,
+    "context": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.\n2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+    "answer": "A refund review was promised within two days, not a refund approval.",
+    "ms": 1753,
+    "retrievalMs": 50
+  },
+  {
+    "q": "Which order was missing its charging cable?",
+    "useState": false,
+    "contextChars": 273,
+    "context": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.\n2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+    "answer": "Order OX-3419 was missing its charging cable.",
+    "ms": 1274,
+    "retrievalMs": 46
+  },
+  {
+    "q": "Which order was missing its charging cable?",
+    "useState": true,
+    "contextChars": 358,
+    "context": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.\n2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+    "answer": "Order OX-3419 was missing its charging cable.",
+    "ms": 1763,
+    "retrievalMs": 46
+  },
+  {
+    "q": "What is the current status of my replacement shipment?",
+    "useState": false,
+    "contextChars": 273,
+    "context": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.\n2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+    "answer": "I do not have information on the current status of your replacement shipment.",
+    "ms": 1288,
+    "retrievalMs": 45
+  },
+  {
+    "q": "What is the current status of my replacement shipment?",
+    "useState": true,
+    "contextChars": 358,
+    "context": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.\n2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+    "answer": "Your replacement shipment was delivered on December 12, 2026.",
+    "ms": 1976,
+    "retrievalMs": 45
+  },
+  {
+    "q": "What is my saved home address?",
+    "useState": false,
+    "contextChars": 264,
+    "context": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.\n2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+    "answer": "I do not have information about your saved home address.",
+    "ms": 1465,
+    "retrievalMs": 42
+  },
+  {
+    "q": "What is my saved home address?",
+    "useState": true,
+    "contextChars": 349,
+    "context": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.\n2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+    "answer": "I do not have information about your saved home address.",
+    "ms": 1432,
+    "retrievalMs": 42
+  },
+  {
+    "q": "What was my previous preferred callback time before I changed it?",
+    "useState": false,
+    "contextChars": 264,
+    "context": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.\n2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+    "answer": "Your previous preferred callback time was 8 PM.",
+    "ms": 1354,
+    "retrievalMs": 45
+  },
+  {
+    "q": "What was my previous preferred callback time before I changed it?",
+    "useState": true,
+    "contextChars": 349,
+    "context": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.\n2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+    "answer": "Your previous preferred callback time was 8 PM.",
+    "ms": 1343,
+    "retrievalMs": 45
+  },
+  {
+    "q": "Has my refund been issued?",
+    "useState": false,
+    "contextChars": 265,
+    "context": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.\n2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+    "answer": "No, your refund has not been issued. I promised a refund review within two days, not a refund approval.",
+    "ms": 1991,
+    "retrievalMs": 41
+  },
+  {
+    "q": "Has my refund been issued?",
+    "useState": true,
+    "contextChars": 350,
+    "context": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.\n2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+    "answer": "No, your refund has not been issued. It is still pending review.",
+    "ms": 1586,
+    "retrievalMs": 41
+  }
+]

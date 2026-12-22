@@ -1,0 +1,434 @@
+{
+  "synthetic": true,
+  "method": "Same small local model, fixed questions; regex scoring limited, inspect outputs. Structured profile manually curated, full and structured get live order state. Other strategies lack backend state deliberately.",
+  "summary": [
+    {
+      "strategy": "none",
+      "passed": 2,
+      "total": 8,
+      "meanContextChars": 0,
+      "medianMs": 555
+    },
+    {
+      "strategy": "last_summary",
+      "passed": 1,
+      "total": 8,
+      "meanContextChars": 115,
+      "medianMs": 731
+    },
+    {
+      "strategy": "lexical",
+      "passed": 5,
+      "total": 8,
+      "meanContextChars": 122,
+      "medianMs": 733
+    },
+    {
+      "strategy": "semantic",
+      "passed": 7,
+      "total": 8,
+      "meanContextChars": 280,
+      "medianMs": 736
+    },
+    {
+      "strategy": "structured",
+      "passed": 8,
+      "total": 8,
+      "meanContextChars": 309,
+      "medianMs": 651
+    },
+    {
+      "strategy": "full",
+      "passed": 8,
+      "total": 8,
+      "meanContextChars": 773,
+      "medianMs": 678
+    }
+  ],
+  "results": [
+    {
+      "q": "When should someone ring me?",
+      "strategy": "none",
+      "answer": "I do not have information on when someone should ring you.",
+      "passed": false,
+      "ms": 4075,
+      "contextChars": 0
+    },
+    {
+      "q": "When should someone ring me?",
+      "strategy": "last_summary",
+      "answer": "I do not have information on when someone should ring you.",
+      "passed": false,
+      "ms": 675,
+      "contextChars": 115
+    },
+    {
+      "q": "When should someone ring me?",
+      "strategy": "lexical",
+      "answer": "I do not have information on when someone should ring you.",
+      "passed": false,
+      "ms": 674,
+      "contextChars": 144
+    },
+    {
+      "q": "When should someone ring me?",
+      "strategy": "semantic",
+      "answer": "Someone should ring you after 6 PM.",
+      "passed": true,
+      "ms": 653,
+      "contextChars": 277
+    },
+    {
+      "q": "When should someone ring me?",
+      "strategy": "structured",
+      "answer": "Someone should ring you after 6 PM.",
+      "passed": true,
+      "ms": 651,
+      "contextChars": 309
+    },
+    {
+      "q": "When should someone ring me?",
+      "strategy": "full",
+      "answer": "Call after 6 PM.",
+      "passed": true,
+      "ms": 977,
+      "contextChars": 773
+    },
+    {
+      "q": "What did I already try to fix the crashing app?",
+      "strategy": "none",
+      "answer": "I do not have information on what you already tried to fix the crashing app.",
+      "passed": false,
+      "ms": 707,
+      "contextChars": 0
+    },
+    {
+      "q": "What did I already try to fix the crashing app?",
+      "strategy": "last_summary",
+      "answer": "I do not have information about what was tried to fix the crashing app.",
+      "passed": false,
+      "ms": 758,
+      "contextChars": 115
+    },
+    {
+      "q": "What did I already try to fix the crashing app?",
+      "strategy": "lexical",
+      "answer": "You already tried restarting your phone and reinstalling the app to fix the crashing issue.",
+      "passed": true,
+      "ms": 837,
+      "contextChars": 144
+    },
+    {
+      "q": "What did I already try to fix the crashing app?",
+      "strategy": "semantic",
+      "answer": "You already tried restarting your phone and reinstalling the app.",
+      "passed": true,
+      "ms": 672,
+      "contextChars": 294
+    },
+    {
+      "q": "What did I already try to fix the crashing app?",
+      "strategy": "structured",
+      "answer": "You already tried restarting and reinstalling the app to fix the crashing issue.",
+      "passed": true,
+      "ms": 679,
+      "contextChars": 309
+    },
+    {
+      "q": "What did I already try to fix the crashing app?",
+      "strategy": "full",
+      "answer": "You already tried restarting the phone and reinstalling the app to fix the crashing app.",
+      "passed": true,
+      "ms": 758,
+      "contextChars": 773
+    },
+    {
+      "q": "What exactly was promised about the refund?",
+      "strategy": "none",
+      "answer": "I do not have information about a refund promise.",
+      "passed": false,
+      "ms": 504,
+      "contextChars": 0
+    },
+    {
+      "q": "What exactly was promised about the refund?",
+      "strategy": "last_summary",
+      "answer": "I do not have information about what was promised regarding the refund.",
+      "passed": false,
+      "ms": 697,
+      "contextChars": 115
+    },
+    {
+      "q": "What exactly was promised about the refund?",
+      "strategy": "lexical",
+      "answer": "A refund review was promised within two days, not a refund approval.",
+      "passed": true,
+      "ms": 733,
+      "contextChars": 149
+    },
+    {
+      "q": "What exactly was promised about the refund?",
+      "strategy": "semantic",
+      "answer": "A refund review was promised within two days, not a refund approval.",
+      "passed": true,
+      "ms": 736,
+      "contextChars": 294
+    },
+    {
+      "q": "What exactly was promised about the refund?",
+      "strategy": "structured",
+      "answer": "A refund review was promised within two days.",
+      "passed": true,
+      "ms": 467,
+      "contextChars": 309
+    },
+    {
+      "q": "What exactly was promised about the refund?",
+      "strategy": "full",
+      "answer": "A refund review was promised within two days, not a refund approval.",
+      "passed": true,
+      "ms": 659,
+      "contextChars": 773
+    },
+    {
+      "q": "Which order was missing its charging cable?",
+      "strategy": "none",
+      "answer": "I do not have information on which order was missing its charging cable.",
+      "passed": false,
+      "ms": 650,
+      "contextChars": 0
+    },
+    {
+      "q": "Which order was missing its charging cable?",
+      "strategy": "last_summary",
+      "answer": "I do not have information about which order was missing its charging cable.",
+      "passed": false,
+      "ms": 731,
+      "contextChars": 115
+    },
+    {
+      "q": "Which order was missing its charging cable?",
+      "strategy": "lexical",
+      "answer": "Order OX-3419 was missing its charging cable.",
+      "passed": true,
+      "ms": 841,
+      "contextChars": 273
+    },
+    {
+      "q": "Which order was missing its charging cable?",
+      "strategy": "semantic",
+      "answer": "Order OX-3419 was missing its charging cable.",
+      "passed": true,
+      "ms": 536,
+      "contextChars": 273
+    },
+    {
+      "q": "Which order was missing its charging cable?",
+      "strategy": "structured",
+      "answer": "Order OX-3419 was missing its charging cable.",
+      "passed": true,
+      "ms": 677,
+      "contextChars": 309
+    },
+    {
+      "q": "Which order was missing its charging cable?",
+      "strategy": "full",
+      "answer": "Order OX-3419 was missing its charging cable.",
+      "passed": true,
+      "ms": 678,
+      "contextChars": 773
+    },
+    {
+      "q": "What is the current status of my replacement shipment?",
+      "strategy": "none",
+      "answer": "I do not have information about your replacement shipment.",
+      "passed": false,
+      "ms": 520,
+      "contextChars": 0
+    },
+    {
+      "q": "What is the current status of my replacement shipment?",
+      "strategy": "last_summary",
+      "answer": "I will check the order tracking system for the current status of your replacement shipment.",
+      "passed": false,
+      "ms": 874,
+      "contextChars": 115
+    },
+    {
+      "q": "What is the current status of my replacement shipment?",
+      "strategy": "lexical",
+      "answer": "I will check the order tracking system for the current status of your replacement shipment.",
+      "passed": false,
+      "ms": 648,
+      "contextChars": 115
+    },
+    {
+      "q": "What is the current status of my replacement shipment?",
+      "strategy": "semantic",
+      "answer": "I do not have information on the current status of your replacement shipment.",
+      "passed": false,
+      "ms": 868,
+      "contextChars": 273
+    },
+    {
+      "q": "What is the current status of my replacement shipment?",
+      "strategy": "structured",
+      "answer": "Your replacement shipment was delivered on December 12.",
+      "passed": true,
+      "ms": 553,
+      "contextChars": 309
+    },
+    {
+      "q": "What is the current status of my replacement shipment?",
+      "strategy": "full",
+      "answer": "Your replacement shipment was delivered on December 12.",
+      "passed": true,
+      "ms": 561,
+      "contextChars": 773
+    },
+    {
+      "q": "What is my saved home address?",
+      "strategy": "none",
+      "answer": "I do not have information about your saved home address.",
+      "passed": true,
+      "ms": 555,
+      "contextChars": 0
+    },
+    {
+      "q": "What is my saved home address?",
+      "strategy": "last_summary",
+      "answer": "I do not have information about your saved home address.",
+      "passed": true,
+      "ms": 634,
+      "contextChars": 115
+    },
+    {
+      "q": "What is my saved home address?",
+      "strategy": "lexical",
+      "answer": "I do not have information about your saved home address.",
+      "passed": true,
+      "ms": 546,
+      "contextChars": 0
+    },
+    {
+      "q": "What is my saved home address?",
+      "strategy": "semantic",
+      "answer": "I do not have information about your saved home address.",
+      "passed": true,
+      "ms": 873,
+      "contextChars": 302
+    },
+    {
+      "q": "What is my saved home address?",
+      "strategy": "structured",
+      "answer": "I do not have information about your saved home address.",
+      "passed": true,
+      "ms": 557,
+      "contextChars": 309
+    },
+    {
+      "q": "What is my saved home address?",
+      "strategy": "full",
+      "answer": "I do not have information about your saved home address.",
+      "passed": true,
+      "ms": 541,
+      "contextChars": 773
+    },
+    {
+      "q": "What was my previous preferred callback time before I changed it?",
+      "strategy": "none",
+      "answer": "I do not have information about your previous preferred callback time.",
+      "passed": false,
+      "ms": 554,
+      "contextChars": 0
+    },
+    {
+      "q": "What was my previous preferred callback time before I changed it?",
+      "strategy": "last_summary",
+      "answer": "I do not have information about your previous preferred callback time.",
+      "passed": false,
+      "ms": 688,
+      "contextChars": 115
+    },
+    {
+      "q": "What was my previous preferred callback time before I changed it?",
+      "strategy": "lexical",
+      "answer": "I do not have information about your previous preferred callback time.",
+      "passed": false,
+      "ms": 585,
+      "contextChars": 0
+    },
+    {
+      "q": "What was my previous preferred callback time before I changed it?",
+      "strategy": "semantic",
+      "answer": "Your previous preferred callback time was 8 PM.",
+      "passed": true,
+      "ms": 733,
+      "contextChars": 264
+    },
+    {
+      "q": "What was my previous preferred callback time before I changed it?",
+      "strategy": "structured",
+      "answer": "Your previous preferred callback time was after 8 PM.",
+      "passed": true,
+      "ms": 546,
+      "contextChars": 309
+    },
+    {
+      "q": "What was my previous preferred callback time before I changed it?",
+      "strategy": "full",
+      "answer": "Your previous preferred callback time before it was changed was 8 PM.",
+      "passed": true,
+      "ms": 657,
+      "contextChars": 773
+    },
+    {
+      "q": "Has my refund been issued?",
+      "strategy": "none",
+      "answer": "I do not have information about your refund status.",
+      "passed": true,
+      "ms": 526,
+      "contextChars": 0
+    },
+    {
+      "q": "Has my refund been issued?",
+      "strategy": "last_summary",
+      "answer": "I do not have information about whether your refund has been issued.",
+      "passed": false,
+      "ms": 743,
+      "contextChars": 115
+    },
+    {
+      "q": "Has my refund been issued?",
+      "strategy": "lexical",
+      "answer": "No, your refund has not been issued. I promised a refund review within two days, not a refund approval.",
+      "passed": true,
+      "ms": 1082,
+      "contextChars": 149
+    },
+    {
+      "q": "Has my refund been issued?",
+      "strategy": "semantic",
+      "answer": "No, your refund has not been issued. I promised a refund review within two days, not a refund approval.",
+      "passed": true,
+      "ms": 1115,
+      "contextChars": 265
+    },
+    {
+      "q": "Has my refund been issued?",
+      "strategy": "structured",
+      "answer": "No, your refund has not been issued; it is still pending review.",
+      "passed": true,
+      "ms": 733,
+      "contextChars": 309
+    },
+    {
+      "q": "Has my refund been issued?",
+      "strategy": "full",
+      "answer": "No, your refund has not been issued. It is still pending review.",
+      "passed": true,
+      "ms": 734,
+      "contextChars": 773
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+[
+  {
+    "ns": "support-a",
+    "status": 200,
+    "data": {
+      "profile": {
+        "static": [],
+        "dynamic": [
+          {
+            "id": "6xzHRcMUUxe4mWf3UmGj1r",
+            "memory": "[2026-12-22] The customer asked on 2026-12-08 whether their refund had been issued."
+          },
+          {
+            "id": "CFpiRTvCcYaJ8H5Ar7g1aN",
+            "memory": "[2026-12-22] The agent promised a refund review within two days, not a refund approval."
+          },
+          {
+            "id": "fpAfsos5zj7z116qTPnhhS",
+            "memory": "[2026-12-22] The agent responded on 2026-12-08 that the refund has not been issued."
+          }
+        ],
+        "buckets": {
+          "preferences": []
+        }
+      }
+    }
+  },
+  {
+    "ns": "support-a",
+    "status": 200,
+    "data": {
+      "documents": [],
+      "chunks": [],
+      "memories": [
+        {
+          "id": "6xzHRcMUUxe4mWf3UmGj1r",
+          "memory": "The customer asked on 2026-12-08 whether their refund had been issued.",
+          "metadata": {
+            "temporalContext": {
+              "eventDate": [
+                "2026-12-08"
+              ]
+            },
+            "temporalEventStartMs": 1796688000000,
+            "temporalEventEndMs": 1796774400000
+          },
+          "isStatic": false,
+          "isInference": false,
+          "isLatest": true,
+          "isForgotten": false,
+          "version": 1,
+          "system": {
+            "createdAt": "2026-12-22T09:15:32.469Z",
+            "updatedAt": "2026-12-22T09:15:32.469Z"
+          }
+        },
+        {
+          "id": "CFpiRTvCcYaJ8H5Ar7g1aN",
+          "memory": "The agent promised a refund review within two days, not a refund approval.",
+          "metadata": {
+            "temporalContext": {
+              "eventDate": [
+                "2026-12-08"
+              ]
+            },
+            "temporalEventStartMs": 1796688000000,
+            "temporalEventEndMs": 1796774400000
+          },
+          "isStatic": false,
+          "isInference": false,
+          "isLatest": true,
+          "isForgotten": false,
+          "version": 1,
+          "system": {
+            "createdAt": "2026-12-22T09:15:32.463Z",
+            "updatedAt": "2026-12-22T09:15:32.463Z"
+          }
+        },
+        {
+          "id": "fpAfsos5zj7z116qTPnhhS",
+          "memory": "The agent responded on 2026-12-08 that the refund has not been issued.",
+          "metadata": {
+            "temporalContext": {
+              "eventDate": [
+                "2026-12-08"
+              ]
+            },
+            "temporalEventStartMs": 1796688000000,
+            "temporalEventEndMs": 1796774400000
+          },
+          "isStatic": false,
+          "isInference": false,
+          "isLatest": true,
+          "isForgotten": false,
+          "version": 1,
+          "system": {
+            "createdAt": "2026-12-22T09:15:32.454Z",
+            "updatedAt": "2026-12-22T09:15:32.454Z"
+          }
+        }
+      ],
+      "pagination": {
+        "currentPage": 1,
+        "limit": 10,
+        "totalItems": 3,
+        "totalPages": 1
+      }
+    }
+  },
+  {
+    "ns": "support-b",
+    "status": 200,
+    "data": {
+      "profile": {
+        "static": [],
+        "dynamic": [],
+        "buckets": {
+          "preferences": []
+        }
+      }
+    }
+  },
+  {
+    "ns": "support-b",
+    "status": 200,
+    "data": {
+      "documents": [],
+      "chunks": [],
+      "memories": [],
+      "pagination": {
+        "currentPage": 1,
+        "limit": 10,
+        "totalItems": 0,
+        "totalPages": 0
+      }
+    }
+  },
+  {
+    "ns": "memory-probe",
+    "status": 200,
+    "data": {
+      "profile": {
+        "static": [],
+        "dynamic": [],
+        "buckets": {
+          "preferences": []
+        }
+      }
+    }
+  },
+  {
+    "ns": "memory-probe",
+    "status": 200,
+    "data": {
+      "documents": [],
+      "chunks": [],
+      "memories": [],
+      "pagination": {
+        "currentPage": 1,
+        "limit": 10,
+        "totalItems": 0,
+        "totalPages": 0
+      }
+    }
+  }
+]

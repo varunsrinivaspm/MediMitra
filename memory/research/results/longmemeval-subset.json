@@ -1,0 +1,687 @@
+{
+  "source": "LongMemEval-S cleaned; deterministic 2 non-abstention questions per category; session evidence retrieval only",
+  "sampleCount": 12,
+  "uniqueEmbeddedChunks": 2984,
+  "summary": {
+    "latest": {
+      "1": {
+        "all": 0,
+        "meanRecall": 0.041666666666666664
+      },
+      "5": {
+        "all": 0,
+        "meanRecall": 0.14166666666666666
+      },
+      "10": {
+        "all": 4,
+        "meanRecall": 0.4083333333333334
+      }
+    },
+    "lexical": {
+      "1": {
+        "all": 4,
+        "meanRecall": 0.5583333333333333
+      },
+      "5": {
+        "all": 10,
+        "meanRecall": 0.8833333333333333
+      },
+      "10": {
+        "all": 11,
+        "meanRecall": 0.9833333333333334
+      }
+    },
+    "semantic": {
+      "1": {
+        "all": 6,
+        "meanRecall": 0.725
+      },
+      "5": {
+        "all": 11,
+        "meanRecall": 0.9583333333333334
+      },
+      "10": {
+        "all": 12,
+        "meanRecall": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "07741c45",
+      "category": "knowledge-update",
+      "sessions": 49,
+      "chunks": 239,
+      "goldSessions": 2,
+      "lexMs": 91.96758299999055,
+      "semMs": 217.640625,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": false,
+            "recall": 0
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "b6019101",
+      "category": "knowledge-update",
+      "sessions": 49,
+      "chunks": 252,
+      "goldSessions": 2,
+      "lexMs": 87.57804200000828,
+      "semMs": 32.83516700001201,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0.5
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "720133ac",
+      "category": "multi-session",
+      "sessions": 47,
+      "chunks": 253,
+      "goldSessions": 2,
+      "lexMs": 114.274207999988,
+      "semMs": 18.494332999980543,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0.5
+          },
+          "10": {
+            "all": false,
+            "recall": 0.5
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt4_7fce9456",
+      "category": "multi-session",
+      "sessions": 44,
+      "chunks": 251,
+      "goldSessions": 5,
+      "lexMs": 104.29595800000243,
+      "semMs": 22.10795799997868,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0.2
+          },
+          "10": {
+            "all": false,
+            "recall": 0.4
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0.2
+          },
+          "5": {
+            "all": false,
+            "recall": 0.6
+          },
+          "10": {
+            "all": false,
+            "recall": 0.8
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": false,
+            "recall": 0.2
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "c4f10528",
+      "category": "single-session-assistant",
+      "sessions": 44,
+      "chunks": 250,
+      "goldSessions": 1,
+      "lexMs": 221.23983299999963,
+      "semMs": 37.36216700001387,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "1d4da289",
+      "category": "single-session-assistant",
+      "sessions": 55,
+      "chunks": 262,
+      "goldSessions": 1,
+      "lexMs": 256.64749999996275,
+      "semMs": 42.7723330000299,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": false,
+            "recall": 0
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "54026fce",
+      "category": "single-session-preference",
+      "sessions": 49,
+      "chunks": 244,
+      "goldSessions": 1,
+      "lexMs": 104.05733300000429,
+      "semMs": 24.584875000000466,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": false,
+            "recall": 0
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "06878be2",
+      "category": "single-session-preference",
+      "sessions": 48,
+      "chunks": 251,
+      "goldSessions": 1,
+      "lexMs": 131.43125000002328,
+      "semMs": 22.979916999989655,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": false,
+            "recall": 0
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "58bf7951",
+      "category": "single-session-user",
+      "sessions": 57,
+      "chunks": 252,
+      "goldSessions": 1,
+      "lexMs": 64.45062499999767,
+      "semMs": 25.914584000012837,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": false,
+            "recall": 0
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "c8c3f81d",
+      "category": "single-session-user",
+      "sessions": 52,
+      "chunks": 251,
+      "goldSessions": 1,
+      "lexMs": 60.93345800001407,
+      "semMs": 27.644124999991618,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": true,
+            "recall": 1
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt4_d31cdae3",
+      "category": "temporal-reasoning",
+      "sessions": 50,
+      "chunks": 237,
+      "goldSessions": 2,
+      "lexMs": 130.04845900001237,
+      "semMs": 26.359583000012208,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0
+          },
+          "5": {
+            "all": false,
+            "recall": 0
+          },
+          "10": {
+            "all": false,
+            "recall": 0
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": false,
+            "recall": 0.5
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt4_4edbafa2",
+      "category": "temporal-reasoning",
+      "sessions": 41,
+      "chunks": 242,
+      "goldSessions": 2,
+      "lexMs": 88.91395800001919,
+      "semMs": 26.405958999996074,
+      "metrics": {
+        "latest": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": false,
+            "recall": 0.5
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "lexical": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        },
+        "semantic": {
+          "1": {
+            "all": false,
+            "recall": 0.5
+          },
+          "5": {
+            "all": true,
+            "recall": 1
+          },
+          "10": {
+            "all": true,
+            "recall": 1
+          }
+        }
+      }
+    }
+  ]
+}

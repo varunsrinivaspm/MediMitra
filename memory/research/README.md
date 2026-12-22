@@ -43,3 +43,15 @@ RESEARCH_MEMORY_MODEL=medimitra-qwen3-memory-12k /tmp/memory-research-venv/bin/p
 ```
 
 The default 4K context configuration failed inference; the larger-context experiment was successful but exposed temporal extraction errors. Both raw reports and the restart result are under `results/`.
+
+## Public benchmark evidence retrieval
+
+The official [LongMemEval-S cleaned dataset](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned) is downloaded separately and remains local. Select two non-abstention questions per category by a deterministic SHA-256 ordering, then evaluate whether the gold sessions appear in the top 1, 5 or 10 ranked sessions. This is a twelve-question evidence-retrieval subset, not a leaderboard question-answering score.
+
+```sh
+curl -fL https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json -o /tmp/longmemeval-s.json
+python3 memory/research/select-longmemeval.py /tmp/longmemeval-s.json /tmp/longmemeval-sample.json
+node memory/research/longmemeval-retrieval.mjs /tmp/longmemeval-sample.json > longmemeval-subset-results.json
+```
+
+The retrieval implementation embeds overlapping chunks and ranks complete sessions by the best-matching chunk. The public results file records only question IDs, categories, sizes and scores, without distributing the source conversations.

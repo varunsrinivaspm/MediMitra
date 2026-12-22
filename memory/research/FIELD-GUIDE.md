@@ -82,6 +82,18 @@ The complete history consumed roughly 9.3 times the semantic prompt tokens. On t
 
 During grading review, the criteria for two workout questions were tightened to match the actual question: they asked for the exercise type, so a day of the week was unnecessary. All saved responses were re-scored using that same rubric, with no model rerun for the first three arms. The semantic-plus-version ablation used the corrected rubric. This is a small, transparent development set, not statistically representative.
 
+### Independent public benchmark subset
+
+To challenge the synthetic fixture, I downloaded the official LongMemEval-S cleaned dataset and selected two non-abstention questions in each of its six categories, deterministically by the SHA-256 ordering of question IDs. The local Nomic index embedded 2,984 unique overlapping chunks from the selected histories. Each policy is scored on whether every gold answer session appears in its selected session set.
+
+| Retrieval method | Top 1 | Top 5 | Top 10 |
+|---|---:|---:|---:|
+| Latest sessions | 0/12 | 0/12 | 4/12 |
+| Keyword | 4/12 | 10/12 | 11/12 |
+| Semantic | 6/12 | 11/12 | 12/12 |
+
+The semantic top-five miss was temporal reasoning; lexical found both relevant sessions there. Semantic recovered a five-session multi-hop case and a preference case where keyword missed complete evidence. Thus the independent sample supports semantic recall while exposing a temporal gap and suggesting why hybrid retrieval needs evaluation rather than assuming superiority. This is only twelve public evidence-retrieval questions, not the official 500-question answer score, and does not include abstention cases. The source dataset was downloaded locally and is not redistributed. [Results by question ID](results/longmemeval-subset.json); [official LongMemEval data and harness](https://github.com/xiaowu0162/LongMemEval).
+
 ### Scale, freshness and portability
 
 The actual MediMitra SQLite row-scan store passed all 20 repeated exact queries at each size with no foreign records. Median lookup rose from 0.75 ms at 100 background records to 5.59 ms at 1,000, 37.99 ms at 5,000 and 71.79 ms at 10,000. The bounded profile stayed at 1,035 characters in this fixture. This exposes a real scale tradeoff: scan-based ranking is simple at small histories, but indexed candidate retrieval and concurrency become important as histories grow. These are local in-process repeated queries with synthetic duplicate-like noise; no throughput or hosted latency claim.
@@ -104,6 +116,8 @@ Default model context was 4,096 tokens. All five inference writes failed because
 
 Both inferred and raw contexts provided relevant evidence for the contact preference, troubleshooting, refund-review promise, missing order item and historical callback time. The unknown-address query still retrieved candidates, demonstrating why the application must judge whether evidence answers a question. A current shipment status needs live business state. Median top-two search latency was 23.49 ms (inferred) and 19.74 ms (raw), local and without a generation call. None of the returned records belonged to the separate synthetic user. Deleting that user's scratch record left zero records, and reopening the persistent Qdrant database in a fresh process returned five inferred and five raw notes and zero deleted foreign notes. This test verifies basic local index persistence/deletion, not physical erasure from storage or backups.
 
+Earlier, the local Supermemory results are included for inspection: [search and ingestion](results/supermemory-vendor-comparison.json), [observed local queue state](results/supermemory-vendor-memory-final-status.json), [answer transcripts](results/supermemory-vendor-hybrid-answers.json), and [internal semantic with live state](results/prior-internal-semantic-live.json). Local file paths were removed from those synthetic reports.
+
 The important product question is whether the vendor's production extractor and lifecycle management improve over evidence-preserving raw retrieval by enough to justify its cost and dependency. Long prompts consume context and compute even before an input is large. Comparing only search results can hide this major part of the service.
 
 Evidence: [default context](results/mem0-default-context.json), [larger context](results/mem0-12k.json), [restart, deletion and timestamp probe](results/mem0-restart.json).
@@ -118,6 +132,9 @@ Evidence: [default context](results/mem0-default-context.json), [larger context]
 | Mem0 | Memory extraction and scoped recall as a product/API; open-source and managed | Update semantics, rerank, extraction precision, ability to reconstruct and export |
 | Supermemory | Managed retrieval, profiles and memory ingestion; local deployment option | Freshness, profile completeness, retrieval/answer quality, operations, cost |
 | Zep / Graphiti | Temporal entity relationships, shared graphs and evolving state | Correct edge invalidation, temporal reasoning, graph extraction cost, traversal access |
+| Redis Agent Memory | Fast short-term session data, background extraction and structured custom memory types | Promotion freshness, shared namespace enforcement, operational integration |
+| Letta | Stateful agent runtime with editable in-context blocks, shared blocks and on-demand archival or Git-backed files | Agent write quality, context budgets, concurrency and portability |
+| Hindsight | Structured retain, recall and reflect operations with temporal and graph-aware retrieval | Cost of reflection, source grounding, temporal correctness and deployment complexity |
 | Hybrid application + platform | Business state and consent remain app-owned; memory layer serves unstructured knowledge | API reliability, dual-write recovery, permission mapping and migration |
 
 These are product capabilities documented by providers, not independent feature-by-feature verification. The local lab tested Supermemory, Mem0 OSS and internal baselines. Hosted versions of those services and Graphiti remain untested.
@@ -202,3 +219,6 @@ My present conclusion is conditional: memory infrastructure can be an attractive
 - [Graphiti temporal graph overview](https://help.getzep.com/v4/graphiti/getting-started/overview)
 - [Zep versus Graphiti](https://help.getzep.com/zep-vs-graphiti)
 - [OpenAI conversation persistence](https://platform.openai.com/docs/guides/conversation-state)
+- [Redis Agent Memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/)
+- [Letta memory blocks](https://docs.letta.com/v1-sdk/memory/memory-blocks) and [context hierarchy](https://docs.letta.com/v1-sdk/memory/context-hierarchy)
+- [Hindsight structured agent memory](https://aclanthology.org/2026.acl-demo.27.pdf)

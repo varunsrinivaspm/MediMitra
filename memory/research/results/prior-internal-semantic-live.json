@@ -1,0 +1,79 @@
+{
+  "synthetic": true,
+  "method": "Same small local model, fixed questions; regex scoring limited, inspect outputs. Structured profile manually curated, full and structured get live order state. Other strategies lack backend state deliberately.",
+  "summary": [
+    {
+      "strategy": "semantic_plus_live",
+      "passed": 8,
+      "total": 8,
+      "meanContextChars": 365,
+      "medianMs": 1201
+    }
+  ],
+  "results": [
+    {
+      "q": "When should someone ring me?",
+      "strategy": "semantic_plus_live",
+      "answer": "Someone should ring you after 6 PM.",
+      "passed": true,
+      "ms": 687,
+      "contextChars": 362
+    },
+    {
+      "q": "What did I already try to fix the crashing app?",
+      "strategy": "semantic_plus_live",
+      "answer": "You already tried restarting your phone and reinstalling the app.",
+      "passed": true,
+      "ms": 555,
+      "contextChars": 379
+    },
+    {
+      "q": "What exactly was promised about the refund?",
+      "strategy": "semantic_plus_live",
+      "answer": "A refund review was promised within two days, not a refund approval.",
+      "passed": true,
+      "ms": 751,
+      "contextChars": 379
+    },
+    {
+      "q": "Which order was missing its charging cable?",
+      "strategy": "semantic_plus_live",
+      "answer": "Order OX-3419 was missing its charging cable.",
+      "passed": true,
+      "ms": 958,
+      "contextChars": 358
+    },
+    {
+      "q": "What is the current status of my replacement shipment?",
+      "strategy": "semantic_plus_live",
+      "answer": "Your replacement shipment was delivered on December 12, 2026.",
+      "passed": true,
+      "ms": 1397,
+      "contextChars": 358
+    },
+    {
+      "q": "What is my saved home address?",
+      "strategy": "semantic_plus_live",
+      "answer": "I do not have information about your saved home address.",
+      "passed": true,
+      "ms": 1697,
+      "contextChars": 387
+    },
+    {
+      "q": "What was my previous preferred callback time before I changed it?",
+      "strategy": "semantic_plus_live",
+      "answer": "Your previous preferred callback time was 8 PM.",
+      "passed": true,
+      "ms": 1534,
+      "contextChars": 349
+    },
+    {
+      "q": "Has my refund been issued?",
+      "strategy": "semantic_plus_live",
+      "answer": "No, your refund has not been issued. It is still pending review.",
+      "passed": true,
+      "ms": 1201,
+      "contextChars": 350
+    }
+  ]
+}

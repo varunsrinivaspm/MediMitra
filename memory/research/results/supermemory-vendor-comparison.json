@@ -1,0 +1,640 @@
+{
+  "synthetic": true,
+  "localVendor": "Supermemory local 0.0.9",
+  "model": "qwen3:4b-instruct",
+  "embeddings": "nomic-embed-text:v1.5",
+  "ingestion": [
+    {
+      "ns": "support-a",
+      "id": "support-session-1",
+      "addStatus": 200,
+      "acceptedMs": 0,
+      "processingStatus": "done",
+      "observedMs": 33
+    },
+    {
+      "ns": "support-a",
+      "id": "support-session-2",
+      "addStatus": 200,
+      "acceptedMs": 18,
+      "processingStatus": "done",
+      "observedMs": 1043
+    },
+    {
+      "ns": "support-a",
+      "id": "support-session-3",
+      "addStatus": 200,
+      "acceptedMs": 16,
+      "processingStatus": "done",
+      "observedMs": 1043
+    },
+    {
+      "ns": "support-a",
+      "id": "support-session-4",
+      "addStatus": 200,
+      "acceptedMs": 14,
+      "processingStatus": "done",
+      "observedMs": 1040
+    },
+    {
+      "ns": "support-a",
+      "id": "support-session-5",
+      "addStatus": 200,
+      "acceptedMs": 14,
+      "processingStatus": "done",
+      "observedMs": 1033
+    },
+    {
+      "ns": "support-b",
+      "id": "other-session",
+      "addStatus": 200,
+      "acceptedMs": 11,
+      "processingStatus": "done",
+      "observedMs": 1028
+    }
+  ],
+  "results": [
+    {
+      "kind": "profile",
+      "status": 200,
+      "ms": 11,
+      "data": {
+        "profile": {
+          "static": [],
+          "dynamic": [],
+          "buckets": {
+            "preferences": []
+          }
+        }
+      }
+    },
+    {
+      "kind": "search",
+      "query": "When should someone ring me?",
+      "status": 200,
+      "ms": 55,
+      "data": {
+        "results": [
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.5455398667866811,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          },
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.5073137193164736,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          },
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.487501699104564,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          },
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.4651243603526095,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          },
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.4621775565994064,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          }
+        ],
+        "searchTime": 49
+      }
+    },
+    {
+      "kind": "search",
+      "query": "What did I already try to fix the crashing app?",
+      "status": 200,
+      "ms": 47,
+      "data": {
+        "results": [
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.7505802658068361,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          },
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.49753971405209163,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          },
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.4588931051875107,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          },
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.4294721486063544,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          },
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.42929925702183613,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          }
+        ],
+        "searchTime": 42
+      }
+    },
+    {
+      "kind": "search",
+      "query": "What exactly was promised about the refund?",
+      "status": 200,
+      "ms": 50,
+      "data": {
+        "results": [
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.5996251343787132,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          },
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.4617187334458541,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          },
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.4236532368970547,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          },
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.4231245048154204,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          },
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.4132308844236784,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          }
+        ],
+        "searchTime": 45
+      }
+    },
+    {
+      "kind": "search",
+      "query": "Which order was missing its charging cable?",
+      "status": 200,
+      "ms": 46,
+      "data": {
+        "results": [
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.8146174108073627,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          },
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.523217452476951,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          },
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.4874938320389115,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          },
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.475665674667215,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          },
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.4651060693571022,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          }
+        ],
+        "searchTime": 40
+      }
+    },
+    {
+      "kind": "search",
+      "query": "What is the current status of my replacement shipment?",
+      "status": 200,
+      "ms": 45,
+      "data": {
+        "results": [
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.7459494159040866,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          },
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.5933177961800059,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          },
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.570956715459433,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          },
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.5344775396185687,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          },
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.5054679938828587,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          }
+        ],
+        "searchTime": 40
+      }
+    },
+    {
+      "kind": "search",
+      "query": "What is my saved home address?",
+      "status": 200,
+      "ms": 42,
+      "data": {
+        "results": [
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.46089175160522466,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          },
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.4306128397276673,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          },
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.4254795642423552,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          },
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.41227106488564136,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          },
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.3941520822327107,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          }
+        ],
+        "searchTime": 36
+      }
+    },
+    {
+      "kind": "search",
+      "query": "What was my previous preferred callback time before I changed it?",
+      "status": 200,
+      "ms": 45,
+      "data": {
+        "results": [
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.750972561451362,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          },
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.5408704618266257,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          },
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.4634569411072458,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          },
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.45948619860793705,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          },
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.45312421396356684,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          }
+        ],
+        "searchTime": 38
+      }
+    },
+    {
+      "kind": "search",
+      "query": "Has my refund been issued?",
+      "status": 200,
+      "ms": 41,
+      "data": {
+        "results": [
+          {
+            "id": "05b58e0b41ac6b8b7dec7b",
+            "chunk": "2026-12-08 customer: Has my refund been issued? Agent: No, it has not been issued. I promised a refund review within two days, not a refund approval.",
+            "metadata": {},
+            "similarity": 0.7838442663960788,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:41.560Z",
+              "createdAt": "2026-12-22T09:14:41.438Z"
+            }
+          },
+          {
+            "id": "fdd1914ab76e1608a0da09",
+            "chunk": "2026-12-10 customer: My replacement shipment looks out for delivery. Agent: I will check the order tracking system.",
+            "metadata": {},
+            "similarity": 0.5230514489596387,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:42.585Z",
+              "createdAt": "2026-12-22T09:14:42.470Z"
+            }
+          },
+          {
+            "id": "cb35df05c93c531e1ee855",
+            "chunk": "2026-12-03 customer: The app still crashes. I restarted the phone and reinstalled the app. Agent: Thanks, we should avoid repeating those steps.",
+            "metadata": {},
+            "similarity": 0.5182770866871077,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:39.470Z",
+              "createdAt": "2026-12-22T09:14:39.344Z"
+            }
+          },
+          {
+            "id": "42c5cba3790cec969b5522",
+            "chunk": "2026-12-01 customer: Order OX-3419 arrived without the charging cable. Please call me after 8 PM. Agent: I noted the missing cable and will arrange a review.",
+            "metadata": {},
+            "similarity": 0.49530554986088804,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:17.693Z",
+              "createdAt": "2026-12-22T09:14:17.521Z"
+            }
+          },
+          {
+            "id": "4689adfb7b0766c16ff62c",
+            "chunk": "2026-12-05 customer: My schedule changed. Call after 6 PM now instead of 8 PM. Agent: I updated the contact preference.",
+            "metadata": {},
+            "similarity": 0.4617330362758013,
+            "isLatest": true,
+            "isInference": false,
+            "system": {
+              "updatedAt": "2026-12-22T09:14:40.497Z",
+              "createdAt": "2026-12-22T09:14:40.389Z"
+            }
+          }
+        ],
+        "searchTime": 37
+      }
+    }
+  ]
+}
