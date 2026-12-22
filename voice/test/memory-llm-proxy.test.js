@@ -39,5 +39,9 @@ test('streaming read-only proxy scopes sessions, injects latest retrieval and st
     assert.match(await missing.text(),/could not find a matching report.*data: \[DONE\]/s);
     assert.equal(sent.length,1);
     assert.equal(timings.at(-1).modelInvoked,false);
+    const incomplete=await send([{role:'system',content:marker},{role:'user',content:'when do i want'}]);
+    assert.match(await incomplete.text(),/Could you finish or clarify your question/);
+    assert.equal(sent.length,1);
+    assert.equal(timings.at(-1).assessment,'incomplete_question');
   }finally{await new Promise(resolve=>server.close(resolve));}
 });

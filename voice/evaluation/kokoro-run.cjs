@@ -23,6 +23,9 @@ const evidenceDir=path.join(clipDir,'runs');
 fs.mkdirSync(evidenceDir,{recursive:true,mode:0o700});
 const app=express();app.use(express.json({limit:'16kb'}));
 const prefetch=require(root+'/voice/memory-tools.js')(app,{intakes,memoryFor:async()=>memory,now:Date.now});
+const proxyMode=['proxy-related','proxy-diagnostic'].includes(scenario);
+const proxyPrefetch=proxyMode?require('../memory-prefetch').createMemoryPrefetch({memoryFor:async()=>memory,lookup:require('../memory-search-policy').retrieveMemoryEvidence}):null;
+const activePrefetch=proxyPrefetch||prefetch;
 const negativeCases=process.env.TTS_NEGATIVE_CASES==='1';
 const relatedCases=process.env.TTS_RELATED_CASES==='1';
 const captureTurns=process.env.TTS_CAPTURE_TURNS==='1';
@@ -37,7 +40,7 @@ app.post('/transcript-event',(req,res)=>{
   const id=(req.headers.cookie||'').match(/(?:^|; *)tts_intake=(tts-[a-f0-9]+)/)?.[1];
   const record=intakes.get(id);const query=req.body?.text;
   if(!record||Date.now()>=record.memoryExpires||typeof query!=='string'||query.length<8||query.length>500)return res.sendStatus(400);
-  prefetch.prefetch(record,query);res.sendStatus(202);
+  activePrefetch.prefetch(record,query);res.sendStatus(202);
 });
 app.post('/turn-snapshot',(req,res)=>{
   const id=(req.headers.cookie||'').match(/(?:^|; *)tts_intake=(tts-[a-f0-9]+)/)?.[1];
@@ -51,7 +54,7 @@ app.post('/turns-flush',async(req,res)=>{
 });
 app.get('/prefetch-metrics',(req,res)=>{
   const id=(req.headers.cookie||'').match(/(?:^|; *)tts_intake=(tts-[a-f0-9]+)/)?.[1];
-  const record=intakes.get(id);if(!record)return res.sendStatus(404);res.json({...prefetch.metrics(record),relatedSearches:record.relatedSearches||0});
+  const record=intakes.get(id);if(!record)return res.sendStatus(404);res.json({...activePrefetch.metrics(record),relatedSearches:record.relatedSearches||0});
 });
 app.get('/',(_,res)=>res.type('html').send(`<!doctype html><button id="start">Start</button><script src="/sdk.js"></script><script>
 window.state='idle';window.error=null;window.lines=[];window.lastVolume=0;
@@ -96,6 +99,8 @@ async function run(browser, steps) {
   } catch(error) {
     result.status='failed';
     result.error=error.message.split('\n')[0];
+    const failedStep=result.steps.at(-1);
+    if(failedStep?.status==='started'){failedStep.status='failed';failedStep.error=result.error;}
     throw error;
   } finally {
     try {
@@ -230,7 +235,7 @@ async function evaluate(browser) {
     await seed();
     if(['proxy-related','proxy-diagnostic'].includes(scenario)){
       const {isolatedProxyAgent}=require('./proxy-live.cjs');
-      proxyAgent=await isolatedProxyAgent({privateDir,intakes,memoryFor:async()=>memory,patientId:testId});
+      proxyAgent=await isolatedProxyAgent({privateDir,intakes,memoryFor:async()=>memory,patientId:testId,prefetch:proxyPrefetch});
       activeAgentId=proxyAgent.agentId;
     }
     server=await new Promise((resolve,reject)=>{const listener=app.listen(3105,'127.0.0.1',()=>resolve(listener));listener.once('error',reject)});

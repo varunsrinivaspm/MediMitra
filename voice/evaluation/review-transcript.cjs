@@ -8,8 +8,11 @@ const denial = /(?:could not|couldn't|cannot|can't|unable to)\s+(?:find|locate|r
 
 function reviewKnownRecall(clip, lines) {
   if (!knownRecallClips.has(clip)) return [];
-  return lines.filter(line => line.role === 'assistant' && denial.test(line.text))
+  const warnings=lines.filter(line => line.role === 'assistant' && denial.test(line.text))
     .map(line => ({reason:'possible_false_absence',text:line.text}));
+  if(clip==='preference'&&!lines.some(line=>line.role==='user'&&/\b(?:ring|call)\s+me\b/i.test(line.text)))
+    warnings.push({reason:'incomplete_caller_transcript',text:'The complete callback-preference question was not transcribed before the matching answer.'});
+  return warnings;
 }
 
 module.exports = {reviewKnownRecall};

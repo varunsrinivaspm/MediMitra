@@ -22,7 +22,7 @@ async function probePublicModel(url,key){
   });
 }
 
-async function isolatedProxyAgent({privateDir,intakes,memoryFor,patientId}) {
+async function isolatedProxyAgent({privateDir,intakes,memoryFor,patientId,prefetch}) {
   const marker=randomBytes(5).toString('hex');
   const modelName='medimitra-memory-local-'+marker;
   const key=randomBytes(32).toString('hex');
@@ -43,6 +43,7 @@ async function isolatedProxyAgent({privateDir,intakes,memoryFor,patientId}) {
   }
   const app=express();app.use(express.json({limit:'64kb'}));
   const proxy=memoryCompletionProxy({apiKey:key,memoryFor,
+    ...(prefetch?{searchFor:({intakeId,query})=>prefetch.search(intakes.get(intakeId),query)}:{}),
     resolveSession:(id,token)=>{
       const record=intakes.get(id);
       return record?.patientId===patientId&&Date.now()<record.memoryExpires&&sameSecret(token,record.memoryToken)?patientId:null;
@@ -104,6 +105,12 @@ async function isolatedProxyAgent({privateDir,intakes,memoryFor,patientId}) {
     config.agent_config.agent_welcome_message='Hello, this is the synthetic MediMitra read-only memory test. Ask me about a past report.';
     config.agent_config.call_summary_enabled=false;
     const task=config.agent_config.tasks[0];
+    if(process.env.TTS_PROXY_ENDPOINTING_MS){
+      const endpointing=Number(process.env.TTS_PROXY_ENDPOINTING_MS);
+      if(!Number.isInteger(endpointing)||endpointing<250||endpointing>700)throw Error('Invalid synthetic endpointing experiment');
+      task.tools_config.transcriber.endpointing=endpointing;
+    }
+    evidence.endpointingMs=task.tools_config.transcriber.endpointing;
     task.tools_config.llm_agent.llm_config={provider:'custom',model:modelName,base_url:baseUrl,family:'qwen',max_tokens:150,temperature:0.0};
     delete task.tools_config.api_tools;
     config.agent_prompts.task_1.system_prompt='You are the synthetic read-only MediMitra memory test assistant. Answer briefly, directly and only from the patient-reported evidence supplied by the memory proxy. If the evidence does not answer the question, say so. Never claim to save or change anything. [medimitra-session:{intake_id}:{memory_session}]';

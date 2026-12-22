@@ -201,3 +201,13 @@ the tunnel on exit. `TTS_PROXY_REUSE_FILE` can reuse a previously verified test
 agent from the ignored resource evidence file, retiring its old test model only
 after the new configuration succeeds. The ordinary managed-agent correction
 flow remains independently available. Live parity and latency are experimental.
+
+The read-only proxy shares the experimental interim-transcript prefetch cache
+with the final hosted request. A cache hit requires the same normalized query,
+current patient revision, completed lookup and complete semantic coverage. An
+unready prediction never delays direct retrieval. Benchmark this locally with
+`node voice/evaluation/prefetch-benchmark.cjs`. The live harness records cache
+hits and misses, and flags an answer given before the complete known synthetic
+question appears in the transcript. `TTS_PROXY_ENDPOINTING_MS=500` tests a
+longer Nova-3 pause threshold on the dedicated proxy agent only. A small local
+cache improvement does not imply a measurable voice response improvement.

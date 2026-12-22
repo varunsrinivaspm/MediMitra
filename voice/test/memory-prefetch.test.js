@@ -50,3 +50,36 @@ test('a pending speculative request never blocks direct retrieval or populates a
   assert.equal((await controller.search(first,'same query')).revision,2);
   assert.equal(controller.metrics(first).hits,0);
 });
+
+test('proxy prefetch reuses complete related evidence and rejects incomplete indexes and stale revisions',async()=>{
+  const {retrieveMemoryEvidence}=require('../memory-search-policy');
+  let revision=1,fullIndex=true,relatedCalls=0;
+  const memoryFor=async patientId=>({
+    search:async()=>({revision,assessment:'no_match',entries:[]}),
+    revision:async()=>({revision}),
+    related:async()=>{relatedCalls++;return {coverage:{total:2,indexed:fullIndex?2:1},entries:[{patientId,text:'Patient prefers calls after dinner.'}]};}
+  });
+  const controller=createMemoryPrefetch({memoryFor,lookup:retrieveMemoryEvidence});
+  const record={patientId:'demo-a'};
+  controller.prefetch(record,'When should someone ring me?');
+  await flush();
+  const result=await controller.search(record,' when should someone ring me? ');
+  assert.equal(result.relatedCandidates[0].patientId,'demo-a');
+  assert.equal(relatedCalls,1);
+  assert.equal(controller.metrics(record).hits,1);
+  revision++;
+  assert.equal((await controller.search(record,'When should someone ring me?')).revision,2);
+  assert.equal(controller.metrics(record).invalidated,1);
+  fullIndex=false;
+  controller.prefetch(record,'When can I be called?');
+  await flush();
+  assert.equal(controller.metrics(record).ready,1);
+  fullIndex=true;
+  controller.prefetch(record,'When can I be called?');
+  await flush();
+  assert.equal(controller.metrics(record).ready,2);
+  const priorCalls=relatedCalls;
+  const exact=await controller.search(record,'Current dose of Zorbital?');
+  assert.equal(exact.relatedCandidates.length,0);
+  assert.equal(relatedCalls,priorCalls);
+});

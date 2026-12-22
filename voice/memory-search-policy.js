@@ -8,4 +8,13 @@ function canUseRelatedCandidates(query) {
   const otherScript=/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(query);
   return !exactClinical&&!otherScript;
 }
-module.exports={canUseRelatedCandidates};
+async function retrieveMemoryEvidence(memory,query) {
+  const result=await memory.search(query);
+  if(!canUseRelatedCandidates(query)||!['no_match','partial_match'].includes(result.assessment)||typeof memory.related!=='function')return {...result,relatedCandidates:[]};
+  try {
+    const related=await memory.related(query);
+    const cacheable=Boolean(related.coverage&&related.coverage.indexed===related.coverage.total);
+    return {...result,relatedCandidates:related.entries.slice(0,3),cacheable};
+  }catch{return {...result,relatedCandidates:[],cacheable:false};}
+}
+module.exports={canUseRelatedCandidates,retrieveMemoryEvidence};
